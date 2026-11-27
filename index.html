@@ -377,6 +377,83 @@
   .term b { display: block; font-size: 13.5px; font-weight: 700; }
   .term span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
 
+  /* ===== ⚡ 원클릭 프리셋 & 즐겨찾기 ===== */
+  .preset-scroller {
+    display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain;
+    padding: 2px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .preset-scroller::-webkit-scrollbar { display: none; }
+  .preset {
+    flex: none; display: flex; flex-direction: column; gap: 3px;
+    min-width: 138px; max-width: 176px; text-align: left;
+    padding: 10px 12px; border-radius: 14px;
+    background: var(--bg2); border: 1px solid var(--line);
+    transition: background .15s, border-color .15s, transform .08s;
+  }
+  .preset:active { transform: scale(.98); }
+  .preset[aria-pressed="true"] { background: rgba(255,181,71,.16); border-color: var(--accent2); }
+  .preset .nm { font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+  .preset .sub { font-size: 10.5px; line-height: 1.4; color: var(--muted); }
+  .fav-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+  .fav-head .t { font-size: 12px; font-weight: 800; color: var(--accent2); }
+  .fav-row { display: flex; gap: 6px; overflow-x: auto; padding: 6px 0 2px; scrollbar-width: none; }
+  .fav-row::-webkit-scrollbar { display: none; }
+  .fav-chip {
+    flex: none; display: flex; align-items: center; gap: 6px;
+    padding: 6px 6px 6px 12px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line2); font-size: 12.5px; font-weight: 700;
+  }
+  .fav-chip .nm { border: 0; background: transparent; padding: 0; font: inherit; font-weight: 700; color: var(--text); }
+  .fav-chip .x { flex: none; width: 24px; height: 24px; border: 0; border-radius: 50%; background: rgba(255,255,255,.07); color: var(--muted); font-size: 14px; line-height: 1; }
+  .fav-form { display: flex; gap: 6px; margin-top: 8px; }
+  .fav-form input { flex: 1; min-width: 0; padding: 9px 12px; font-size: 14px; }
+  .fav-form .btn { flex: none; min-width: 60px; padding: 0 12px; }
+  .fav-empty { font-size: 12px; line-height: 1.5; color: var(--muted); padding: 4px 2px; }
+  .mini-btn[aria-pressed="true"] { background: rgba(255,181,71,.16); border-color: var(--accent2); color: #fff; }
+
+  /* ===== 🎬 모드 선택 · 2컷 입력 ===== */
+  .mode-seg { width: 100%; }
+  .mode-seg button { font-size: 12px; }
+  .end-wrap { margin-top: 13px; }
+  .end-wrap textarea { min-height: 58px; }
+
+  /* ===== 📱 릴스·쇼츠 가림선 가이드 ===== */
+  .frame .safe-guide { position: absolute; inset: 0; z-index: 3; display: none; pointer-events: none; border-radius: inherit; }
+  .frame.safe-on .safe-guide { display: block; }
+  .frame .no { z-index: 4; }
+  .safe-guide .sg { position: absolute; }
+  .safe-guide .sg-top {
+    left: 0; right: 0; top: 0; height: 10%;
+    background: repeating-linear-gradient(135deg, rgba(255,93,108,.34) 0 5px, rgba(255,93,108,.14) 5px 10px);
+    border-bottom: 1px dashed rgba(255,255,255,.55);
+  }
+  .safe-guide .sg-top span, .safe-guide .sg-bottom span {
+    position: absolute; font-size: 8.5px; font-weight: 800; letter-spacing: -.2px;
+    color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.85); white-space: nowrap;
+  }
+  .safe-guide .sg-top span { left: 6px; top: 6px; }
+  .safe-guide .sg-bottom {
+    left: 0; right: 0; bottom: 0; height: 24%;
+    background: repeating-linear-gradient(135deg, rgba(255,93,108,.3) 0 5px, rgba(255,93,108,.13) 5px 10px);
+    border-top: 1px dashed rgba(255,255,255,.55);
+  }
+  .safe-guide .sg-bottom span { left: 6px; bottom: 6px; white-space: normal; right: 22%; line-height: 1.35; }
+  .safe-guide .sg-right {
+    right: 0; top: 44%; height: 33%; width: 18%;
+    background: rgba(255,93,108,.26); border-left: 1px dashed rgba(255,255,255,.55);
+  }
+  .safe-guide .sg-right i {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    font-style: normal; font-size: 12px; line-height: 1; opacity: .95;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.8));
+  }
+  .safe-guide .sg-right i:nth-child(1) { top: 10%; }
+  .safe-guide .sg-right i:nth-child(2) { top: 33%; }
+  .safe-guide .sg-right i:nth-child(3) { top: 56%; }
+  .safe-guide .sg-right i:nth-child(4) { top: 79%; }
+  .frame .no.badge { padding: 3px 8px; font-size: 10px; letter-spacing: -.2px; }
+  .safe-hint { margin: -2px 0 10px; font-size: 11.5px; line-height: 1.5; color: var(--accent2); }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   }
@@ -404,12 +481,44 @@
 
   <!-- 입력 영역 -->
   <section class="card">
-    <div class="label">
+    <div class="seg mode-seg" id="modeSeg" role="tablist" aria-label="만들기 모드">
+      <button type="button" role="tab" data-mode="single" aria-selected="true">🖼️ 단일 컷 2장 비교</button>
+      <button type="button" role="tab" data-mode="duo" aria-selected="false">🎬 시작→끝 2컷 연결</button>
+    </div>
+    <div class="label" style="margin-top:14px">
       <span>🎬 장면 설명</span>
       <span class="hint"><span id="sceneCount">0</span>/200</span>
     </div>
     <textarea id="scene" maxlength="200" rows="2"
       placeholder="예: 비 오는 밤, 편의점 앞에서 노란 우산을 쓴 고양이가 하늘을 올려다본다"></textarea>
+    <div class="end-wrap" id="endWrap" hidden>
+      <div class="label">
+        <span>🏁 끝 장면 변화</span>
+        <span class="hint">선택 · 비우면 AI가 자연스럽게 이어 줘요</span>
+      </div>
+      <textarea id="endScene" maxlength="120" rows="2"
+        placeholder="예: 고양이가 우산을 접고 미소 지으며 골목으로 걸어간다"></textarea>
+    </div>
+  </section>
+
+  <!-- ⚡ 원클릭 상황별 프리셋 -->
+  <section class="card" id="presetCard">
+    <div class="card-head" style="margin-bottom:10px">
+      <h2>⚡ 원클릭 프리셋</h2>
+      <span style="font-size:11.5px;color:var(--muted)">눌러서 한 번에 세팅</span>
+    </div>
+    <div class="preset-scroller" id="presetRow" aria-label="인기 프리셋"></div>
+    <div class="fav-head">
+      <span class="t">⭐ 나만의 조합</span>
+      <button class="mini-btn" id="favSaveBtn" type="button">⭐ 현재 조합 저장</button>
+    </div>
+    <div class="fav-row" id="favRow"></div>
+    <div class="fav-form" id="favForm" hidden>
+      <input type="text" id="favName" maxlength="20" placeholder="조합 이름 (예: 내 아침 브이로그)" autocomplete="off" />
+      <button class="btn accent" id="favOk" type="button">저장</button>
+      <button class="btn ghost" id="favCancel" type="button">취소</button>
+    </div>
+    <p class="lib-desc" style="margin:10px 0 0">프리셋을 누르면 비율·구도·카메라 무빙·색감·스타일·100종 도감 조합이 한 번에 맞춰지고, 아래 ‘방금 고른 스타일’ 설명 카드도 함께 바뀌어요.</p>
   </section>
 
   <section class="card" id="chipGroups" aria-label="연출 옵션">
@@ -548,6 +657,7 @@
     model: 'precut.model',
     history: 'precut.history',
     last: 'precut.lastInputs',
+    favs: 'precut.favPresets',
   };
   const DEFAULT_MODEL = 'gemini-3.5-flash-lite'; // 2026-12-01부터 gemini-2.5-flash 요청은 이 모델로 자동 라우팅
   const HISTORY_MAX = 3;
@@ -578,6 +688,22 @@
         easy: '위에서 아래로 내려다보는 구도예요. 인물이 작고 약해 보이거나 전체 배치가 보여요.', use: '어린이·음식·전체 배치' },
       { id: 'pov', label: '1인칭 POV', en: 'first-person POV shot',
         easy: '주인공의 눈으로 직접 보는 화면이에요. 보는 사람이 장면 속에 들어온 느낌이 들어요.', use: '체험·언박싱·몰입형' },
+    ]},
+    { key: 'camera', title: '📷 카메라 무빙', options: [
+      { id: 'static', label: '고정', en: 'locked-off static camera on a tripod, no camera movement',
+        easy: '카메라가 삼각대에 고정된 채 움직이지 않아요. 화면이 흔들리지 않아 차분하고, 자막·제품 설명에 좋아요.', use: '제품 설명·자막 강조·인터뷰' },
+      { id: 'zoom_in', label: '천천히 줌인', en: 'slow smooth push-in toward the subject, gradually tightening the frame',
+        easy: '카메라가 제자리에서 천천히 앞으로 다가가듯 화면을 당겨요. 집중과 긴장이 올라가요.', use: '감정 클로즈업·후킹 오프닝' },
+      { id: 'zoom_out', label: '천천히 줌아웃', en: 'slow pull-back revealing the wider surroundings',
+        easy: '화면이 천천히 뒤로 물러나요. 감춰져 있던 전체 모습이 드러나요.', use: '마무리·장소 공개·반전' },
+      { id: 'pan_lr', label: '좌우 패닝', en: 'smooth horizontal pan from left to right across the scene',
+        easy: '카메라가 좌우로 고개를 돌리듯 장면을 훑어요. 넓은 공간을 한 번에 보여 줘요.', use: '풍경·매장 소개·여행' },
+      { id: 'follow', label: '피사체 따라가기', en: 'tracking shot that follows the moving subject, staying on them',
+        easy: '카메라가 움직이는 인물·사물을 따라 붙어요. 같이 걷거나 달리는 느낌이에요.', use: '산책·러닝·제품 시연' },
+      { id: 'drone_up', label: '드론 상승', en: 'aerial drone shot rising upward and pulling back to reveal the landscape',
+        easy: '드론이 하늘로 천천히 떠오르며 풍경을 넓게 보여 줘요. 규모가 커 보여요.', use: '여행지·오프닝·규모 자랑' },
+      { id: 'handheld', label: '핸드헬드', en: 'handheld camera with subtle natural shake, documentary feel',
+        easy: '손으로 들고 찍은 듯 살짝 흔들리는 카메라이에요. 현장감과 생생함이 살아나요.', use: '브이로그·리액션·긴박한 순간' },
     ]},
     { key: 'color', title: '💡 색감 / 조명', options: [
       { id: 'warm', label: '따뜻한 웜톤', en: 'warm golden tones, soft golden-hour light',
@@ -612,7 +738,7 @@
         easy: '런웨이·클링·소라 등 어디에나 붙여도 되는 일반형 프롬프트예요.', use: '어느 AI든' },
     ]},
   ];
-  const DEFAULT_SEL = { ratio: '9:16', angle: 'medium', color: 'warm', style: 'live', target: 'generic', styleArt: null, motion: null };
+  const DEFAULT_SEL = { ratio: '9:16', angle: 'medium', camera: 'static', color: 'warm', style: 'live', target: 'generic', styleArt: null, motion: null };
 
   // ===================== 100종 스타일·모션 도감 데이터 =====================
   // Part A: 아트·분위기 66종 (9개 소분류) / Part B: 인스타 릴스 모션 34종 (5개 소분류)
@@ -939,6 +1065,57 @@
       easy: '수료증이 미끄러져 들어오고 빨간 왁스 도장이 쾅 찍히는 완료 연출이에요.' },
   ];
 
+  // ===================== ⚡ 원클릭 상황별 프리셋 =====================
+  // 도감 항목은 이름으로 적어 두고 아래에서 번호로 바꿈 (도감 순서가 바뀌어도 안전)
+  const PRESETS = [
+    { id: 'vlog', emoji: '☕', name: '감성 일상 브이로그',
+      sub: '따뜻한 필름 톤 · 천천히 줌인',
+      note: '아침 햇살 같은 따뜻한 필름 사진 톤에, 카메라가 천천히 다가가는 차분한 브이로그예요. 일상 장면을 넣으면 바로 감성 컷이 나와요.',
+      sel: { ratio: '9:16', angle: 'medium', camera: 'zoom_in', color: 'warm', style: 'live', target: 'generic',
+        art: '로모 카메라 빈티지 비네팅', motion: null } },
+    { id: 'hook', emoji: '🔥', name: '0초 후킹 릴스',
+      sub: '큰 글씨 팡팡 · 네온 · 고정',
+      note: '첫 1초에 큰 글씨가 박자에 맞춰 튀고 네온 색이 강하게 때리는, 스크롤을 멈추게 하는 릴스예요.',
+      sel: { ratio: '9:16', angle: 'closeup', camera: 'static', color: 'neon', style: 'live', target: 'seedance',
+        art: '브루탈리즘 원초적 타이포', motion: '키네틱 타이포 팡팡 바운스' } },
+    { id: 'kids', emoji: '🧸', name: '동화·키즈 쇼츠',
+      sub: '말랑 클레이 3D · 파스텔',
+      note: '찰흙 인형처럼 말랑한 3D 캐릭터에 연한 파스텔 색, 별가루가 터지는 아이용 쇼츠예요. 카메라는 천천히 물러나요.',
+      sel: { ratio: '9:16', angle: 'medium', camera: 'zoom_out', color: 'pastel', style: '3d', target: 'generic',
+        art: '아이소메트릭 클레이 3D', motion: '하트/별가루 파티클 폭발' } },
+    { id: 'food', emoji: '🍜', name: '음식·제품 클로즈업',
+      sub: '정사각 피드 · 반짝이는 질감',
+      note: '크리스탈에 빛이 갈라지듯 반짝이는 질감으로 음식·제품을 가까이 담는 정사각 피드 컷이에요.',
+      sel: { ratio: '1:1', angle: 'closeup', camera: 'zoom_in', color: 'warm', style: 'live', target: 'generic',
+        art: '크리스탈 프리즘 굴절', motion: null } },
+    { id: 'quote', emoji: '🕯️', name: '동기부여 명언',
+      sub: '차분한 흑백 선 · 타자기 자막',
+      note: '차가운 흑백 미니멀 선 그림 위에 타자기처럼 한 글자씩 찍히는 명언 카드예요. 카메라는 고정이에요.',
+      sel: { ratio: '9:16', angle: 'medium', camera: 'static', color: 'cool', style: 'live', target: 'veo',
+        art: '모노크롬 미니멀 라인아트', motion: '타자기 자판 타이핑 효과' } },
+    { id: 'travel', emoji: '✈️', name: '시네마틱 여행',
+      sub: '가로 와이드 · 드론 상승',
+      note: '가로 화면에 노을빛 풍경을 담고, 드론이 하늘로 떠오르며 여행지를 넓게 보여 줘요.',
+      sel: { ratio: '16:9', angle: 'wide', camera: 'drone_up', color: 'warm', style: 'live', target: 'veo',
+        art: '수채화 번짐', motion: null } },
+    { id: 'brand', emoji: '🎧', name: '셀프 브랜딩 인트로',
+      sub: '홀로그램 로고 · 네온',
+      note: '홀로그램이 지지직 켜지며 로고가 각인되는, 채널 첫머리용 짧은 인트로예요.',
+      sel: { ratio: '1:1', angle: 'medium', camera: 'zoom_in', color: 'neon', style: '3d', target: 'seedance',
+        art: '홀로그램 글리치', motion: '미니멀 로고 인트로 글리치' } },
+    { id: 'citypop', emoji: '🌙', name: '밤 감성 시티팝',
+      sub: '80년대 셀 애니 · 좌우 패닝',
+      note: '1980년대 일본 애니메이션 색감으로 네온 간판이 켜지는 밤거리를 좌우로 훑는 화면이에요.',
+      sel: { ratio: '9:16', angle: 'medium', camera: 'pan_lr', color: 'neon', style: 'anime2d', target: 'generic',
+        art: '80년대 셀 애니메이션', motion: '네온 간판 찌릿 켜지는 타이포' } },
+  ];
+  PRESETS.forEach((p) => {
+    const art = LIB_A.find((x) => x.name === p.sel.art);
+    const mot = LIB_B.find((x) => x.name === p.sel.motion);
+    p.sel.styleArt = art ? art.n : null;
+    p.sel.motion = mot ? mot.n : null;
+  });
+
   // ===================== 쉬운 용어 사전 =====================
   const DICT = [
     { sec: '📐 구도 · 카메라', terms: [
@@ -950,6 +1127,19 @@
       ['로우앵글', '아래에서 위로 올려다보는 구도예요. 인물이나 건물이 웅장하고 힘 있어 보여요.'],
       ['하이앵글', '위에서 아래로 내려다보는 구도예요. 인물이 작고 약해 보이거나 전체 배치가 보여요.'],
       ['1인칭 POV', '주인공의 눈으로 직접 보는 화면이에요. 보는 사람이 장면 속에 들어온 느낌이 들어요.'],
+    ]},
+    { sec: '📷 카메라 무빙', terms: [
+      ['카메라 무빙', '카메라가 움직이는 방식이에요. 같은 장면도 어떻게 움직이느냐에 따라 전혀 다른 기분이 나요.'],
+      ['고정샷(락오프)', '삼각대에 고정해 카메라를 움직이지 않는 방식이에요. 흔들림이 없어 자막·제품 설명에 좋아요.'],
+      ['줌인', '카메라가 제자리에서 화면을 당겨 앞으로 다가가는 느낌이에요. 집중과 긴장이 올라가요.'],
+      ['줌아웃', '화면을 멀리 풀어 뒤로 물러나는 느낌이에요. 전체 모습이 드러나 마무리나 반전에 써요.'],
+      ['돌리(Dolly)', '카메라 자체가 레일 위에서 앞뒤로 움직이는 방식이에요. 줌보다 배경이 자연스럽게 흐르고 입체감이 살아요.'],
+      ['패닝(Pan)', '카메라가 좌우로 고개를 돌리듯 훑는 움직임이에요. 넓은 공간을 한 번에 보여 줘요.'],
+      ['틸트(Tilt)', '카메라가 위아래로 끄덕이듯 움직이는 것이에요. 발끝부터 얼굴까지, 건물 전체를 담을 때 써요.'],
+      ['트래킹(팔로우)', '움직이는 피사체를 따라가며 붙어 찍는 방식이에요. 같이 걷는 듯한 현장감이 생겨요.'],
+      ['항공샷(드론)', '드론이 하늘에서 찍거나 상승·하강하는 촬영이에요. 풍경과 규모를 웅장하게 보여 줘요.'],
+      ['핸드헬드', '손으로 들고 찍어 살짝 흔들리는 방식이에요. 다큐멘터리처럼 생생하고 긴박한 느낌이 나요.'],
+      ['시네마틱 무빙', '영화처럼 아주 느리고 부드럽게 움직이는 카메라 연출이에요. 고급스러운 호흡이 생겨요.'],
     ]},
     { sec: '💡 빛 · 색', terms: [
       ['색온도', '빛이 따뜻한지(주황) 차가운지(파랑)를 나타내는 정도예요.'],
@@ -1032,7 +1222,7 @@
 
   const SYSTEM_PROMPT = [
     'You are a film director and prompt engineer for AI image and video generators.',
-    'The user gives a one-line scene description in Korean plus chosen options (aspect ratio, camera angle, color/lighting, visual style, target video AI).',
+    'The user gives a one-line scene description in Korean plus chosen options (aspect ratio, camera angle, camera movement, color/lighting, visual style, target video AI).',
     'The user message may also carry an optional ART STYLE reference (from a 66-item art-style library) and an optional MOTION reference (from a 34-item Reels-motion library). Treat them as strong creative direction, not as text to copy.',
     'Return ONLY a JSON object with exactly these keys: image_prompt, video_prompt, korean_summary.',
     '',
@@ -1043,10 +1233,11 @@
     '- Never include text, letters, captions, watermarks or logos. Do not use quotation marks.',
     '- If an ART STYLE reference is given, that art style dominates the rendering (medium, brush/print texture, palette, era look) and is blended with the scene; never name the style in the prompt, describe what it looks like.',
     '- A MOTION reference is normally NOT part of the still frame. Only bake it in when it is a graphic overlay that a still frame can hold (chart, notification banner, sticker, typographic layout) and the scene supports it.',
+    '- A CAMERA MOVEMENT option is given. A still frame cannot move, so do not describe the camera motion in image_prompt (a faint hint of motion blur is fine); it belongs to video_prompt.',
     '',
     'video_prompt rules:',
     '- English prompt ready to paste into the target video AI, consistent with the same subject, setting, angle, lighting and style as image_prompt.',
-    '- Must include camera movement, the passage of time within the shot, and lighting.',
+    '- Must include the chosen CAMERA MOVEMENT as one precise phrase (e.g. "slow push-in", "smooth left-to-right pan", "handheld with gentle natural shake"), the passage of time within the shot, and lighting.',
     '- Follow the TARGET guidance given by the user message.',
     '- If a MOTION reference is given, it is the primary on-screen graphic/typography motion: describe exactly how it enters, animates and settles across the clip, matched to the shot described above.',
     '',
@@ -1055,6 +1246,38 @@
     '- Line 1: how the chosen angle/composition was reflected.',
     '- Line 2: how the chosen color/lighting, visual style and (when given) art style reference were reflected.',
     '- Line 3: only when a MOTION reference is given, one line on how that motion plays out in the video. Omit line 3 entirely when there is no motion reference.',
+    '',
+    'General: if the scene names a real person, celebrity or brand, describe a generic look instead. Keep everything safe for work.',
+  ].join('\n');
+
+  // 시작→끝 2컷(키프레임 스토리보드) 전용 시스템 프롬프트
+  const DUO_SYSTEM_PROMPT = [
+    'You are a film director and storyboard artist building a two-keyframe storyboard for an image-to-video AI.',
+    'The user gives a one-line scene description in Korean, chosen options (aspect ratio, camera angle, camera movement, color/lighting, visual style, target video AI) and an optional one-line END-STATE change in Korean.',
+    'Frame 1 is the FIRST frame of the clip and Frame 2 is its LAST frame. The two stills must read as two moments of ONE continuous shot: same subject identity, same wardrobe and props, same location and background layout, same framing and lens distance, same lighting direction and color grade, same art style.',
+    'The user message may also carry an optional ART STYLE reference (from a 66-item art-style library) and an optional MOTION reference (from a 34-item Reels-motion library). Treat them as strong creative direction, not as text to copy.',
+    'Return ONLY a JSON object with exactly these keys: start_image_prompt, end_image_prompt, video_prompt, korean_summary.',
+    '',
+    'start_image_prompt rules:',
+    '- Detailed English prompt for the FIRST frame, 45-90 words: shot/composition, frame orientation, subject, pose and expression, wardrobe and props, setting, lighting and color palette, visual style.',
+    '- Establish everything the last frame must keep. Never include text, letters, captions, watermarks or logos. Do not use quotation marks.',
+    '',
+    'end_image_prompt rules:',
+    '- Detailed English prompt for the LAST frame, 45-90 words.',
+    '- SAME subject (identical features, hair, wardrobe, props), SAME background layout, SAME framing and camera angle, SAME lighting direction and palette, SAME style. Only the action, pose, expression and small state details differ — enough to make the clip worth watching, small enough to interpolate smoothly.',
+    '- If the user gives an END-STATE change, that change is what happens; otherwise invent a natural, believable progression of the same moment.',
+    '- Never include text, letters, captions, watermarks or logos.',
+    '',
+    'video_prompt rules:',
+    '- English prompt for an image-to-video model that receives Frame 1 and Frame 2. Describe ONE continuous shot that starts exactly at Frame 1 and lands exactly at Frame 2: what moves, in what order, how long, and how the camera moves.',
+    '- Use the chosen CAMERA MOVEMENT explicitly. Include the passage of time, lighting and atmosphere.',
+    '- Keep subject identity, wardrobe, background and lighting consistent from the first to the last frame. Do not describe a cut, a new scene or a camera reset.',
+    '- Follow the TARGET guidance given by the user message.',
+    '',
+    'korean_summary rules:',
+    '- 2 lines in natural, polite Korean (해요체), separated by a single \\n.',
+    '- Line 1: what the first frame shows (subject, place, mood).',
+    '- Line 2: how it changes into the last frame, including the camera movement.',
     '',
     'General: if the scene names a real person, celebrity or brand, describe a generic look instead. Keep everything safe for work.',
   ].join('\n');
@@ -1131,6 +1354,9 @@
   // ===================== 상태 =====================
   const state = {
     sel: normalizeSel(store.getJSON(LS.last, {}).sel),
+    mode: store.getJSON(LS.last, {}).mode === 'duo' ? 'duo' : 'single',
+    safeGuide: false,   // 릴스·쇼츠 가림선 오버레이 표시 여부
+    presetId: null,     // 마지막으로 누른 프리셋 (수동으로 바꾸면 풀림)
     runId: 0,            // 새 생성/복원 시 증가 → 이전 이미지 로딩 무시
     geminiCtrl: null,
     current: null,       // 현재 화면에 표시 중인 기록 항목
@@ -1161,6 +1387,8 @@
     if (!btn) return;
     const g = btn.dataset.group;
     state.sel[g] = btn.dataset.id;
+    state.presetId = null;   // 직접 바꿨으니 프리셋 표시는 풀어요
+    syncPresetChips();
     btn.parentElement.querySelectorAll('.chip').forEach((c) => {
       c.setAttribute('aria-checked', c === btn ? 'true' : 'false');
     });
@@ -1204,7 +1432,7 @@
     if (mot) add('B' + mot.n, '🎬 고른 움직임', `#${pad2(mot.n)} ${mot.name}`, mot.easy, mot.use);
     if (!n) body.append(h('p', { class: 'empty', text: '위에서 칩을 누르거나, 아래 100종 도감에서 하나 골라 보세요.' }));
     const base = h('div');
-    for (const [key, kind] of [['angle', '🎥 구도'], ['color', '💡 색감'], ['style', '🎨 스타일'], ['ratio', '📐 비율']]) {
+    for (const [key, kind] of [['angle', '🎥 구도'], ['camera', '📷 카메라 무빙'], ['color', '💡 색감'], ['style', '🎨 스타일'], ['ratio', '📐 비율']]) {
       if (just && just.tag === 'g:' + key) continue;
       const o = opt(key, state.sel[key]);
       base.append(peekRow(kind, o.label, o.easy, o.use));
@@ -1322,6 +1550,8 @@
   function pickLib(part, n) {
     const key = libKey(part);
     state.sel[key] = state.sel[key] === n ? null : n;
+    state.presetId = null;
+    syncPresetChips();
     saveLastInputs();
     const it = libFind(part, state.sel[key]);
     renderPeek(it ? {
@@ -1347,10 +1577,118 @@
   $('#libClear').addEventListener('click', () => {
     state.sel.styleArt = null;
     state.sel.motion = null;
+    state.presetId = null;
+    syncPresetChips();
     saveLastInputs();
     renderLib();
     renderPeek(null);
     toast('선택을 모두 지웠어요');
+  });
+
+  // ===================== ⚡ 프리셋 & 나만의 조합 즐겨찾기 =====================
+  const FAV_MAX = 10;
+  let favs = store.getJSON(LS.favs, []);
+  if (!Array.isArray(favs)) favs = [];
+
+  function syncPresetChips() {
+    const btns = document.querySelectorAll('#presetRow .preset');
+    btns.forEach((b, i) => {
+      b.setAttribute('aria-pressed', PRESETS[i] && PRESETS[i].id === state.presetId ? 'true' : 'false');
+    });
+  }
+
+  function renderFavs() {
+    const row = $('#favRow');
+    row.textContent = '';
+    if (!favs.length) {
+      row.append(h('div', { class: 'fav-empty', text: '아직 저장한 조합이 없어요. 마음에 드는 세팅에서 [⭐ 현재 조합 저장]을 눌러 보세요.' }));
+      return;
+    }
+    for (const f of favs) {
+      row.append(h('div', { class: 'fav-chip' },
+        h('button', { class: 'nm', type: 'button', text: '⭐ ' + f.name, onclick: () => applyFav(f) }),
+        h('button', { class: 'x', type: 'button', 'aria-label': f.name + ' 즐겨찾기 삭제', text: '×', onclick: () => deleteFav(f.id) }),
+      ));
+    }
+  }
+
+  function renderPresets() {
+    const row = $('#presetRow');
+    row.textContent = '';
+    for (const p of PRESETS) {
+      row.append(h('button', {
+        class: 'preset', type: 'button', 'aria-pressed': state.presetId === p.id ? 'true' : 'false',
+        onclick: () => applyPreset(p),
+      },
+        h('span', { class: 'nm', text: p.emoji + ' ' + p.name }),
+        h('span', { class: 'sub', text: p.sub }),
+      ));
+    }
+    renderFavs();
+  }
+
+  // 선택값을 통째로 바꾸고 칩·도감·설명 카드를 한 번에 갱신
+  function applySel(sel, just) {
+    state.presetId = just && just.presetId ? just.presetId : null;
+    state.sel = normalizeSel(sel);
+    renderChips();
+    renderLib();
+    renderPeek(just ? { tag: just.tag, kind: just.kind, title: just.title, easy: just.easy, use: just.use } : null);
+    saveLastInputs();
+    syncPresetChips();
+  }
+
+  function applyPreset(p) {
+    applySel(p.sel, {
+      presetId: p.id, tag: 'preset:' + p.id, kind: '⚡ 방금 고른 프리셋',
+      title: p.emoji + ' ' + p.name, easy: p.note, use: null,
+    });
+    toast(p.emoji + ' ' + p.name + ' 세팅을 한 번에 맞췄어요');
+  }
+
+  function applyFav(f) {
+    applySel(f.sel, {
+      tag: 'fav:' + f.id, kind: '⭐ 방금 부른 내 조합', title: '⭐ ' + f.name,
+      easy: '내가 저장해 둔 조합이에요. 비율·구도·카메라 무빙·색감·스타일·도감까지 그대로 다시 불러왔어요.', use: null,
+    });
+    toast('내 조합 ‘' + f.name + '’을 불러왔어요');
+  }
+
+  function openFavForm() {
+    $('#favForm').hidden = false;
+    const inp = $('#favName');
+    inp.value = '';
+    setTimeout(() => inp.focus(), 60);
+  }
+
+  function closeFavForm() { $('#favForm').hidden = true; }
+
+  function saveFav() {
+    const inp = $('#favName');
+    const name = inp.value.trim().slice(0, 20);
+    if (!name) { toast('조합 이름을 적어 주세요'); inp.focus(); return; }
+    if (favs.length >= FAV_MAX) { toast('즐겨찾기는 ' + FAV_MAX + '개까지 저장할 수 있어요. 하나 지우고 다시 저장해 주세요'); return; }
+    favs.unshift({ id: uid(), ts: Date.now(), name, sel: { ...state.sel } });
+    store.setJSON(LS.favs, favs);
+    renderFavs();
+    closeFavForm();
+    toast('‘' + name + '’ 조합을 저장했어요');
+  }
+
+  function deleteFav(id) {
+    const f = favs.find((x) => x.id === id);
+    favs = favs.filter((x) => x.id !== id);
+    store.setJSON(LS.favs, favs);
+    renderFavs();
+    toast((f ? '‘' + f.name + '’ ' : '') + '즐겨찾기를 지웠어요');
+  }
+
+  $('#favSaveBtn').addEventListener('click', openFavForm);
+  $('#favCancel').addEventListener('click', closeFavForm);
+  $('#favOk').addEventListener('click', saveFav);
+  $('#favName').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); saveFav(); }
+    if (e.key === 'Escape') closeFavForm();
   });
 
   // ===================== 쉬운 용어 사전 =====================
@@ -1388,20 +1726,52 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dictModal.classList.contains('open')) closeDict(); });
 
   function saveLastInputs() {
-    store.setJSON(LS.last, { scene: $('#scene').value, sel: state.sel });
+    store.setJSON(LS.last, {
+      scene: $('#scene').value,
+      endScene: $('#endScene').value,
+      mode: state.mode,
+      sel: state.sel,
+    });
   }
 
   // ===================== 장면 입력 =====================
   const sceneEl = $('#scene');
+  const endEl = $('#endScene');
   function autoGrow() {
     sceneEl.style.height = 'auto';
     sceneEl.style.height = Math.min(sceneEl.scrollHeight + 2, 180) + 'px';
     $('#sceneCount').textContent = sceneEl.value.length;
   }
   sceneEl.addEventListener('input', () => { autoGrow(); saveLastInputs(); });
+  endEl.addEventListener('input', saveLastInputs);
   // 한 줄 설명이므로 엔터는 줄바꿈 대신 생성 실행 (한글 조합 중 엔터는 제외)
   sceneEl.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); onGenerate(); }
+  });
+
+  // ===================== 🎬 모드 선택 (단일 컷 / 시작→끝 2컷) =====================
+  function genLabel() {
+    return state.mode === 'duo' ? '🎬 2컷 스토리보드 생성' : '✨ 미리보기 생성';
+  }
+
+  function renderMode() {
+    const duo = state.mode === 'duo';
+    document.querySelectorAll('#modeSeg button[data-mode]').forEach((b) => {
+      b.setAttribute('aria-selected', b.dataset.mode === state.mode ? 'true' : 'false');
+    });
+    $('#endWrap').hidden = !duo;
+    if (!genBtn.disabled) { genBtn.textContent = ''; genBtn.append(genLabel()); }
+  }
+
+  $('#modeSeg').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-mode]');
+    if (!b || b.dataset.mode === state.mode) return;
+    state.mode = b.dataset.mode;
+    renderMode();
+    saveLastInputs();
+    toast(state.mode === 'duo'
+      ? '시작·끝 2컷 모드예요. 끝 장면 변화는 비워 두어도 돼요'
+      : '단일 컷 2장 비교 모드로 돌아왔어요');
   });
 
   // ===================== 설정 모달 =====================
@@ -1498,21 +1868,29 @@
     return `알 수 없는 오류가 발생했어요. (HTTP ${status})`;
   }
 
-  function buildUserMessage(scene, sel) {
+  function buildUserMessage(scene, endScene, sel, mode) {
     const r = opt('ratio', sel.ratio), a = opt('angle', sel.angle), c = opt('color', sel.color), s = opt('style', sel.style);
+    const cam = opt('camera', sel.camera);
     const art = libFind('A', sel.styleArt), mot = libFind('B', sel.motion);
-    return [
+    const lines = [
       `Scene (Korean): ${scene}`,
       '',
       `Aspect ratio / frame: ${r.id} — ${r.en}`,
       `Camera angle / composition: ${a.label} — ${a.en}`,
+      `Camera movement: ${cam.label} — ${cam.en}`,
       `Color / lighting: ${c.label} — ${c.en}`,
       `Visual style: ${s.label} — ${s.en}`,
       art ? `ART STYLE reference (library #${pad2(art.n)} ${art.name}, recommended for: ${art.use}): Style: ${art.kw}` : 'ART STYLE reference: none',
       mot ? `MOTION reference (library #${pad2(mot.n)} ${mot.name}, recommended for: ${mot.use}): Motion: ${mot.kw}` : 'MOTION reference: none',
       '',
-      TARGET_GUIDE[sel.target] || TARGET_GUIDE.generic,
-    ].join('\n');
+    ];
+    if (mode === 'duo') {
+      lines.push('Mode: two-keyframe storyboard — Frame 1 is the first frame, Frame 2 is the last frame of one continuous image-to-video clip.');
+      lines.push(`END-STATE change (Korean, optional): ${(endScene || '').trim() || 'none — invent a natural, small progression of the same moment'}`);
+      lines.push('');
+    }
+    lines.push(TARGET_GUIDE[sel.target] || TARGET_GUIDE.generic);
+    return lines.join('\n');
   }
 
   // 모델이 코드펜스나 앞뒤 문장을 붙여도 JSON만 뽑아냄
@@ -1524,16 +1902,27 @@
     throw new Error('JSON 파싱 실패');
   }
 
-  async function callGemini(scene, sel, signal) {
+  async function callGemini(scene, endScene, sel, mode, signal) {
     const key = getKey();
     const model = getModel();
+    const duo = mode === 'duo';
     const body = {
-      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-      contents: [{ role: 'user', parts: [{ text: buildUserMessage(scene, sel) }] }],
+      systemInstruction: { parts: [{ text: duo ? DUO_SYSTEM_PROMPT : SYSTEM_PROMPT }] },
+      contents: [{ role: 'user', parts: [{ text: buildUserMessage(scene, endScene, sel, mode) }] }],
       generationConfig: {
         // Gemini 3.x는 temperature 등 샘플링 값이 무시/미지원이라 넣지 않는다
         responseMimeType: 'application/json',
-        responseSchema: {
+        responseSchema: duo ? {
+          type: 'OBJECT',
+          properties: {
+            start_image_prompt: { type: 'STRING' },
+            end_image_prompt: { type: 'STRING' },
+            video_prompt: { type: 'STRING' },
+            korean_summary: { type: 'STRING' },
+          },
+          required: ['start_image_prompt', 'end_image_prompt', 'video_prompt', 'korean_summary'],
+          propertyOrdering: ['start_image_prompt', 'end_image_prompt', 'video_prompt', 'korean_summary'],
+        } : {
           type: 'OBJECT',
           properties: {
             image_prompt: { type: 'STRING' },
@@ -1584,6 +1973,18 @@
 
     let obj;
     try { obj = parseJsonLoose(text); } catch { throw new ApiError('응답 형식을 읽지 못했어요. 다시 시도해 주세요.'); }
+    if (duo) {
+      const outDuo = {
+        start_image_prompt: String(obj.start_image_prompt || '').trim(),
+        end_image_prompt: String(obj.end_image_prompt || '').trim(),
+        video_prompt: String(obj.video_prompt || '').trim(),
+        korean_summary: String(obj.korean_summary || '').trim(),
+      };
+      if (!outDuo.start_image_prompt || !outDuo.end_image_prompt || !outDuo.video_prompt) {
+        throw new ApiError('응답에 필요한 항목이 빠져 있어요. 다시 시도해 주세요.');
+      }
+      return outDuo;
+    }
     const out = {
       image_prompt: String(obj.image_prompt || '').trim(),
       video_prompt: String(obj.video_prompt || '').trim(),
@@ -1598,8 +1999,8 @@
   function setGenLoading(on) {
     genBtn.disabled = on;
     genBtn.textContent = '';
-    if (on) genBtn.append(h('span', { class: 'spin' }), '프롬프트 작성 중…');
-    else genBtn.append('✨ 미리보기 생성');
+    if (on) genBtn.append(h('span', { class: 'spin' }), state.mode === 'duo' ? '2컷 스토리보드 만드는 중…' : '프롬프트 작성 중…');
+    else genBtn.append(genLabel());
   }
 
   async function onGenerate() {
@@ -1608,6 +2009,8 @@
     if (!scene) { toast('장면 설명을 한 줄 입력해 주세요'); sceneEl.focus(); return; }
     if (!getKey()) { openSettings('먼저 Gemini API 키를 저장해 주세요.', 'err'); return; }
 
+    const mode = state.mode;
+    const endScene = mode === 'duo' ? endEl.value.trim() : '';
     const sel = { ...state.sel };
     const runId = ++state.runId;
     abortSlots();
@@ -1617,14 +2020,14 @@
     const timer = setTimeout(() => ctrl.abort('timeout'), GEMINI_TIMEOUT_MS);
 
     setGenLoading(true);
-    renderLoading(sel);
+    renderLoading(sel, mode);
     sceneEl.blur();
     scrollToResult();
 
     try {
-      const result = await callGemini(scene, sel, ctrl.signal);
+      const result = await callGemini(scene, endScene, sel, mode, ctrl.signal);
       if (runId !== state.runId) return;
-      const entry = { id: uid(), ts: Date.now(), scene, sel, result, seeds: [randSeed(), randSeed()] };
+      const entry = { id: uid(), ts: Date.now(), scene, endScene, mode, sel, result, seeds: [randSeed(), randSeed()] };
       addHistory(entry);
       showEntry(entry);
     } catch (e) {
@@ -1645,11 +2048,13 @@
     });
   }
 
-  function setResultTags(sel) {
+  function setResultTags(sel, mode) {
     const tags = $('#resultTags');
     tags.textContent = '';
+    if (mode === 'duo') tags.append(h('span', { class: 'tag', text: '🎬 2컷 스토리보드' }));
     tags.append(
       h('span', { class: 'tag', text: opt('ratio', sel.ratio).id }),
+      h('span', { class: 'tag', text: opt('camera', sel.camera).label }),
       h('span', { class: 'tag', text: opt('target', sel.target).label }),
     );
     const art = libFind('A', sel.styleArt);
@@ -1658,13 +2063,14 @@
     if (mot) tags.append(h('span', { class: 'tag', text: `#${pad2(mot.n)} ${mot.name}` }));
   }
 
-  function renderLoading(sel) {
+  function renderLoading(sel, mode) {
     $('#resultSec').hidden = false;
-    setResultTags(sel);
+    setResultTags(sel, mode);
     const body = $('#resultBody');
     body.textContent = '';
     body.append(h('div', { class: 'card' },
-      h('div', { class: 'loading-msg' }, h('span', { class: 'spin', style: 'color:var(--accent)' }), 'Gemini가 장면을 연출하는 중이에요…'),
+      h('div', { class: 'loading-msg' }, h('span', { class: 'spin', style: 'color:var(--accent)' }),
+        mode === 'duo' ? 'Gemini가 시작·끝 2컷을 이어 붙이는 중이에요…' : 'Gemini가 장면을 연출하는 중이에요…'),
       h('div', { class: 'sk-line', style: 'margin-top:14px;width:92%' }),
       h('div', { class: 'sk-line', style: 'width:78%' }),
     ));
@@ -1684,58 +2090,145 @@
   }
 
   // ===================== 결과 렌더링 =====================
+  // 모드별로 슬롯에 들어갈 이미지 프롬프트와 배지를 돌려준다
+  function entryFrames(entry) {
+    const r = entry.result || {};
+    if (entry.mode === 'duo') {
+      return [
+        { prompt: r.start_image_prompt || '', badge: '1번 · 시작 프레임', tag: 'start' },
+        { prompt: r.end_image_prompt || '', badge: '2번 · 마지막 프레임', tag: 'end' },
+      ];
+    }
+    return [
+      { prompt: r.image_prompt || '', badge: '#1', tag: '1' },
+      { prompt: r.image_prompt || '', badge: '#2', tag: '2' },
+    ];
+  }
+
+  // 릴스·쇼츠 UI가 가리는 영역을 반투명 가이드로 겹쳐 보여 준다 (저장 이미지에는 포함되지 않음)
+  function buildSafeGuide() {
+    return h('div', { class: 'safe-guide', 'aria-hidden': 'true' },
+      h('div', { class: 'sg sg-top' }, h('span', { text: '상단 UI' })),
+      h('div', { class: 'sg sg-right' },
+        h('i', { text: '♡' }), h('i', { text: '💬' }), h('i', { text: '↗' }), h('i', { text: '⋯' })),
+      h('div', { class: 'sg sg-bottom' }, h('span', { text: '계정명 · 캡션 · 오디오' })),
+    );
+  }
+
+  function toggleSafeGuide() {
+    state.safeGuide = !state.safeGuide;
+    for (const s of state.slots) if (s.frame) s.frame.classList.toggle('safe-on', state.safeGuide);
+    const b = $('#safeToggle');
+    if (b) {
+      b.textContent = state.safeGuide ? '📱 가림선 끄기' : '📱 릴스 가림선 보기';
+      b.setAttribute('aria-pressed', state.safeGuide ? 'true' : 'false');
+    }
+    const hint = $('#safeHint');
+    if (hint) {
+      const ratioId = state.current ? opt('ratio', state.current.sel.ratio).id : '9:16';
+      hint.hidden = !(state.safeGuide && ratioId !== '9:16');
+    }
+    if (state.safeGuide) toast('가림선은 미리보기 위에만 보여요. 저장하는 이미지에는 안 들어가요');
+  }
+
   function showEntry(entry) {
     state.current = entry;
     const { sel, result } = entry;
+    const duo = entry.mode === 'duo';
     const ratio = opt('ratio', sel.ratio);
     $('#resultSec').hidden = false;
-    setResultTags(sel);
+    setResultTags(sel, entry.mode);
     const body = $('#resultBody');
     body.textContent = '';
 
     // 1) 한국어 요약
-    const lines = result.korean_summary.split(/\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 3);
+    const lines = String(result.korean_summary || '').split(/\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 3);
     if (lines.length) {
-      const icons = ['🎥', '🎨', '✨'];
+      const icons = duo ? ['🎬', '🎞️', '✨'] : ['🎥', '🎨', '✨'];
       body.append(h('div', { class: 'card summary' },
         lines.map((l, i) => h('p', null, h('span', { class: 'ico', text: icons[i] || '✨' }), h('span', { text: l }))),
       ));
     }
 
-    // 2) 미리보기 이미지 2장
-    const vertical = ratio.h >= ratio.w; // 9:16, 1:1 → 2열 / 16:9 → 1열
-    const grid = h('div', { class: 'grid' + (vertical ? ' cols-2' : '') });
-    state.slots = entry.seeds.map((seed, i) => {
-      const img = h('img', { alt: `미리보기 이미지 ${i + 1}`, decoding: 'async' });
+    // 2) 미리보기 이미지 2장 (단일 컷 / 시작·끝 2컷)
+    const vertical = ratio.h >= ratio.w; // 9:16, 1:1 → 2열 / 16:9 → 1열 (2컷은 항상 2열)
+    const grid = h('div', { class: 'grid' + (duo || vertical ? ' cols-2' : '') });
+    const frames = entryFrames(entry);
+    state.slots = frames.map((f, i) => {
+      const img = h('img', { alt: duo ? f.badge : `미리보기 이미지 ${i + 1}`, decoding: 'async' });
       const overlay = h('div', { class: 'overlay' });
-      const frame = h('div', { class: 'frame', style: `aspect-ratio:${ratio.w}/${ratio.h}` },
-        h('span', { class: 'no', text: `#${i + 1}` }), img, h('div', { class: 'sk' }), overlay);
+      const frame = h('div', { class: 'frame' + (state.safeGuide ? ' safe-on' : ''), style: `aspect-ratio:${ratio.w}/${ratio.h}` },
+        h('span', { class: 'no' + (duo ? ' badge' : ''), text: f.badge }),
+        img, h('div', { class: 'sk' }), overlay, buildSafeGuide());
       const saveBtn = h('button', { class: 'btn block', type: 'button', disabled: true, text: '⬇️ 이미지 저장', onclick: () => saveSlot(i) });
       grid.append(h('div', { class: 'slot' }, frame, saveBtn));
-      return { seed, url: '', status: 'wait', blob: null, objUrl: '', ctrl: null, retried402: false, img, overlay, frame, saveBtn };
+      return {
+        seed: entry.seeds[i] || randSeed(), prompt: f.prompt, tag: f.tag,
+        url: '', status: 'wait', blob: null, objUrl: '', ctrl: null, retried402: false,
+        img, overlay, frame, saveBtn,
+      };
     });
     body.append(h('div', { class: 'card' },
-      h('div', { class: 'label' }, h('span', { text: '🖼️ 스틸컷 미리보기' }), h('span', { class: 'hint', text: `${ratio.w}×${ratio.h}` })),
+      h('div', { class: 'label' },
+        h('span', { text: duo ? '🎬 2컷 스토리보드 미리보기' : '🖼️ 스틸컷 미리보기' }),
+        h('span', { class: 'hint', text: `${ratio.w}×${ratio.h}` }),
+      ),
+      h('div', { class: 'row', style: 'margin-bottom:10px' },
+        h('button', {
+          class: 'mini-btn', id: 'safeToggle', type: 'button',
+          'aria-pressed': state.safeGuide ? 'true' : 'false',
+          text: state.safeGuide ? '📱 가림선 끄기' : '📱 릴스 가림선 보기',
+          onclick: toggleSafeGuide,
+        }),
+      ),
+      h('p', { class: 'safe-hint', id: 'safeHint', hidden: !(state.safeGuide && ratio.id !== '9:16'),
+        text: '가림선은 릴스·쇼츠 9:16 화면 기준이에요. 지금 비율에 참고용으로 겹쳐 보여요.' }),
       grid,
+      duo ? h('p', { class: 'lib-desc', style: 'margin:10px 0 0',
+        text: '1번 시작 프레임과 2번 마지막 프레임을 Image-to-Video 도구에 넣고, 아래 연결 영상 프롬프트를 붙여 넣으세요.' }) : null,
       h('button', { class: 'btn ghost block', type: 'button', style: 'margin-top:10px', text: '🎲 다른 시드로 다시 그리기', onclick: reroll }),
     ));
 
     // 3) 영상 프롬프트
     body.append(h('div', { class: 'card' },
-      h('div', { class: 'label' }, h('span', { text: '🎬 영상 프롬프트' }), h('span', { class: 'hint', text: opt('target', sel.target).label })),
+      h('div', { class: 'label' },
+        h('span', { text: duo ? '🎬 시작→끝 연결 영상 프롬프트' : '🎬 영상 프롬프트' }),
+        h('span', { class: 'hint', text: (duo ? 'Image-to-Video · ' : '') + opt('target', sel.target).label }),
+      ),
       h('div', { class: 'prompt-box', text: result.video_prompt }),
       h('button', { class: 'btn accent block', type: 'button', text: '📋 프롬프트 복사', onclick: () => copyText(result.video_prompt, '영상 프롬프트를 복사했어요') }),
     ));
 
     // 4) 이미지 프롬프트 (접기)
-    body.append(h('details', { class: 'card' },
-      h('summary', { text: '🖌️ 스틸컷 이미지 프롬프트 보기' }),
-      h('div', { class: 'prompt-box', text: result.image_prompt }),
-      h('button', { class: 'btn block', type: 'button', text: '📋 이미지 프롬프트 복사', onclick: () => copyText(result.image_prompt, '이미지 프롬프트를 복사했어요') }),
-    ));
+    if (duo) {
+      body.append(h('details', { class: 'card' },
+        h('summary', { text: '🖌️ 프레임별 이미지 프롬프트 보기' }),
+        h('div', { class: 'label' }, h('span', { text: '1번 · 시작 프레임' })),
+        h('div', { class: 'prompt-box', text: result.start_image_prompt }),
+        h('button', { class: 'btn block', type: 'button', text: '📋 시작 프레임 프롬프트 복사', onclick: () => copyText(result.start_image_prompt, '시작 프레임 프롬프트를 복사했어요') }),
+        h('div', { class: 'label', style: 'margin-top:14px' }, h('span', { text: '2번 · 마지막 프레임' })),
+        h('div', { class: 'prompt-box', text: result.end_image_prompt }),
+        h('button', { class: 'btn block', type: 'button', text: '📋 마지막 프레임 프롬프트 복사', onclick: () => copyText(result.end_image_prompt, '마지막 프레임 프롬프트를 복사했어요') }),
+      ));
+    } else {
+      body.append(h('details', { class: 'card' },
+        h('summary', { text: '🖌️ 스틸컷 이미지 프롬프트 보기' }),
+        h('div', { class: 'prompt-box', text: result.image_prompt }),
+        h('button', { class: 'btn block', type: 'button', text: '📋 이미지 프롬프트 복사', onclick: () => copyText(result.image_prompt, '이미지 프롬프트를 복사했어요') }),
+      ));
+    }
 
     const runId = state.runId;
-    state.slots.forEach((s) => { s.url = buildImageUrl(result.image_prompt, ratio, s.seed); updateSlotUI(s); });
+    if (entry.demo && Array.isArray(entry.demoUrls)) {
+      state.slots.forEach((s, i) => {
+        s.status = 'done';
+        s.objUrl = entry.demoUrls[i] || entry.demoUrls[0];
+        s.img.src = s.objUrl;
+        updateSlotUI(s);
+      });
+      return;
+    }
+    state.slots.forEach((s) => { s.url = buildImageUrl(s.prompt, ratio, s.seed); updateSlotUI(s); });
     loadSlotsSequential(runId);
   }
 
@@ -1906,9 +2399,10 @@
     const s = state.slots[i];
     if (!s || s.status !== 'done') return;
     const ratioId = (state.current ? state.current.sel.ratio : '').replace(':', 'x');
+    const nameTag = (state.current && state.current.mode === 'duo') ? (s.tag === 'start' ? 'start' : 'end') : String(i + 1);
     if (s.blob) {
       const ext = (s.blob.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg').replace(/[^a-z0-9]/gi, '');
-      const name = `precut_${ratioId}_${s.seed}.${ext}`;
+      const name = `precut_${ratioId}_${nameTag}_${s.seed}.${ext}`;
       // 모바일: 공유 시트로 사진 앱에 저장할 수 있게 함
       if (isTouch() && navigator.canShare) {
         try {
@@ -1977,8 +2471,9 @@
     for (const item of list) {
       const sel = normalizeSel(item.sel);
       const art = libFind('A', sel.styleArt), mot = libFind('B', sel.motion);
-      const meta = [fmtTime(item.ts), opt('ratio', sel.ratio).id, opt('angle', sel.angle).label,
-        opt('color', sel.color).label, opt('style', sel.style).label, opt('target', sel.target).label,
+      const meta = [fmtTime(item.ts), item.mode === 'duo' ? '🎬 2컷' : '', opt('ratio', sel.ratio).id,
+        opt('angle', sel.angle).label, opt('camera', sel.camera).label, opt('color', sel.color).label,
+        opt('style', sel.style).label, opt('target', sel.target).label,
         art ? art.name : '', mot ? mot.name : ''].filter(Boolean).join(' · ');
       const row = h('div', {
         class: 'hist', role: 'button', tabindex: '0', 'aria-label': '기록 불러오기: ' + item.scene,
@@ -2002,11 +2497,15 @@
     setGenLoading(false);
     item.sel = normalizeSel(item.sel);
     state.sel = { ...item.sel };
+    state.mode = item.mode === 'duo' ? 'duo' : 'single';
     sceneEl.value = item.scene;
+    endEl.value = item.endScene || '';
     autoGrow();
+    renderMode();
     renderChips();
     renderLib();
     renderPeek(null);
+    syncPresetChips();
     saveLastInputs();
     state.runId++;
     abortSlots();
@@ -2027,15 +2526,74 @@
     toast('기록을 모두 삭제했어요');
   });
 
+  // ===================== 화면 미리보기(샘플) =====================
+  // ?demo=1 또는 ?demo=duo 로 열면 API 키·생성 없이 결과 화면만 그려 봅니다 (네트워크 요청 없음).
+  function sampleDataUri(label, from, to) {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">'
+      + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+      + `<stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs>`
+      + '<rect width="720" height="1280" fill="url(#g)"/>'
+      + '<circle cx="360" cy="540" r="160" fill="rgba(255,255,255,.22)"/>'
+      + '<rect x="250" y="700" width="220" height="300" rx="28" fill="rgba(0,0,0,.18)"/>'
+      + `<text x="360" y="1140" font-family="sans-serif" font-size="40" fill="rgba(255,255,255,.9)" text-anchor="middle">${label}</text>`
+      + '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function buildSampleEntry(mode) {
+    const sel = { ...state.sel };
+    const entry = {
+      id: 'demo-' + Date.now(), ts: Date.now(), demo: true, mode,
+      scene: '샘플 장면 · 비 오는 밤, 편의점 앞에서 노란 우산을 쓴 고양이가 하늘을 올려다본다',
+      endScene: mode === 'duo' ? '고양이가 미소 지으며 골목으로 걸어간다' : '',
+      sel, seeds: [11, 22],
+    };
+    if (mode === 'duo') {
+      entry.demoUrls = [
+        sampleDataUri('1 · 시작 프레임 (샘플)', '#2b3a67', '#7f5af0'),
+        sampleDataUri('2 · 마지막 프레임 (샘플)', '#7f5af0', '#ff8e6b'),
+      ];
+      entry.result = {
+        start_image_prompt: '(샘플) medium shot, vertical 9:16, a white cat with a yellow umbrella looks up at the rain, neon-lit convenience store behind, warm rim light, 35mm film still',
+        end_image_prompt: '(샘플) same white cat and yellow umbrella, same store and framing, now smiling and stepping toward the alley, same lighting and palette, 35mm film still',
+        video_prompt: '(샘플) One continuous shot that begins on the cat looking up and lands on it walking away: the camera slowly pushes in as rain streaks past, the umbrella tilts, the cat smiles and steps forward, neon reflections ripple on the wet pavement, warm rim light throughout.',
+        korean_summary: '시작 프레임은 비 내리는 편의점 앞에서 노란 우산을 쓴 고양이가 하늘을 올려다보는 모습이에요.\n카메라가 천천히 다가가면 고양이가 미소 지으며 젖은 골목으로 걸어가는 마지막 프레임으로 이어져요.',
+      };
+    } else {
+      entry.demoUrls = [
+        sampleDataUri('1 · 샘플', '#1d3b5c', '#3ecf8e'),
+        sampleDataUri('2 · 샘플', '#3ecf8e', '#ffb547'),
+      ];
+      entry.result = {
+        image_prompt: '(샘플) medium shot, vertical 9:16 portrait frame, a white cat under a yellow umbrella in front of a neon-lit convenience store at night, warm golden rim light, 35mm film still',
+        video_prompt: '(샘플) The camera pushes in slowly on the cat as rain falls; it blinks once and the umbrella tilts, neon reflections shimmering on the wet pavement throughout.',
+        korean_summary: '미디엄샷으로 인물과 편의점 배경을 함께 담았어요.\n따뜻한 노란 빛과 네온 반사로 밤 감성을 살렸어요.',
+      };
+    }
+    return entry;
+  }
+
   // ===================== 초기화 =====================
   const last = store.getJSON(LS.last, {});
   if (last && typeof last.scene === 'string') sceneEl.value = last.scene.slice(0, 200);
+  if (last && typeof last.endScene === 'string') endEl.value = last.endScene.slice(0, 120);
   autoGrow();
+  renderMode();
   renderChips();
   renderLib();
+  renderPresets();
   renderPeek(null);
   renderHistory();
   refreshKeyBadge();
+
+  // 화면 확인용 샘플: ?demo=1 또는 ?demo=duo
+  const demoParam = new URLSearchParams(location.search).get('demo');
+  if (demoParam) {
+    state.mode = demoParam === 'duo' ? 'duo' : 'single';
+    renderMode();
+    renderChips();
+    showEntry(buildSampleEntry(state.mode));
+  }
 })();
 </script>
 </body>
