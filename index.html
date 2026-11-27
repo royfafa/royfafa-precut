@@ -433,7 +433,7 @@
   <details class="card lib" id="libCard">
     <summary>
       <span class="lib-t">🎨 100종 스타일·모션 도감</span>
-      <span class="hint" id="libSumHint">선택 사항</span>
+      <span class="hint" id="libSumHint">눌러서 고르기</span>
     </summary>
     <p class="lib-desc">클로드 모션 릴스 챌린지 1기 치트키 메뉴판 100종이에요. <b>Part A</b>는 그림 분위기·화풍 66종, <b>Part B</b>는 인스타 릴스에서 먹히는 움직임 34종이고, 각각 하나씩 골라요. 고른 키워드는 프롬프트에 자동으로 들어가요.</p>
     <div class="seg" id="libSeg" role="tablist" aria-label="도감 파트 선택">
@@ -1280,7 +1280,7 @@
 
     renderLibList();
     const cnt = [libFind('A', state.sel.styleArt), libFind('B', state.sel.motion)].filter(Boolean).length;
-    $('#libSumHint').textContent = cnt ? `${cnt}종 선택됨` : '선택 사항';
+    $('#libSumHint').textContent = cnt ? `${cnt}종 선택됨` : '눌러서 고르기';
   }
 
   function renderLibList() {
