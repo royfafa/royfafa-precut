@@ -87,7 +87,7 @@
     margin: 0 0 10px; font-size: 14px; font-weight: 700;
   }
   .label .hint { font-size: 12px; font-weight: 500; color: var(--muted); }
-  textarea, input[type=text], input[type=password] {
+  textarea, input[type=text], input[type=password], input[type=search] {
     width: 100%;
     background: var(--bg2);
     border: 1px solid var(--line);
@@ -294,6 +294,89 @@
 
   .foot { margin: 26px 0 0; text-align: center; font-size: 11.5px; color: #5f6b88; line-height: 1.6; }
 
+  /* ===== 카드 헤더 / 미니 버튼 ===== */
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .card-head h2 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -.2px; }
+  .mini-btn {
+    flex: none; min-height: 32px; padding: 0 11px; border-radius: 999px;
+    background: var(--bg2); border: 1px solid var(--line2);
+    font-size: 12.5px; font-weight: 700;
+  }
+  .mini-btn:active { transform: scale(.97); }
+
+  /* ===== 방금 고른 스타일 쉽게 보기 ===== */
+  .peek { background: linear-gradient(180deg, rgba(255,181,71,.10), rgba(255,107,74,.04)); border-color: rgba(255,181,71,.32); }
+  .peek-row + .peek-row { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,181,71,.24); }
+  .peek-row .k { font-size: 11px; font-weight: 800; letter-spacing: .3px; color: var(--accent2); }
+  .peek-row .t { margin-top: 2px; font-size: 14px; font-weight: 700; line-height: 1.4; }
+  .peek-row .e { margin-top: 4px; font-size: 12.5px; line-height: 1.55; color: #cfd7e8; }
+  .peek-row .u { margin-top: 3px; font-size: 11.5px; color: var(--muted); }
+  .peek details { margin-top: 12px; }
+  .peek details summary { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .peek details[open] summary { margin-bottom: 8px; }
+
+  /* ===== 100종 스타일·모션 도감 ===== */
+  .lib > summary .lib-t { flex: 1; min-width: 0; }
+  .lib > summary .hint { flex: none; margin-right: 4px; }
+  .lib-desc { margin: 0 0 12px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+  .seg { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); }
+  .seg button {
+    flex: 1; min-height: 38px; padding: 0 8px; border: 0; border-radius: 999px;
+    background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .seg button[aria-selected="true"] { background: var(--card); color: #fff; box-shadow: inset 0 0 0 1px var(--line2); }
+  .lib-picked { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .pick {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 8px 7px 12px; border-radius: 12px;
+    background: rgba(255,107,74,.13); border: 1px solid rgba(255,107,74,.55);
+    font-size: 12.5px; font-weight: 700;
+  }
+  .pick .lab { flex: none; font-size: 10.5px; font-weight: 800; color: var(--accent2); }
+  .pick .txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick .x { flex: none; width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 16px; line-height: 1; }
+  .pick.empty { background: var(--bg2); border-color: var(--line); border-style: dashed; color: var(--muted); font-weight: 600; }
+  .search-wrap { position: relative; margin: 12px 0 10px; }
+  .search-wrap input { padding-left: 38px; }
+  .search-wrap .ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--muted); pointer-events: none; }
+  .subcats { display: flex; gap: 6px; overflow-x: auto; padding: 0 0 4px; scrollbar-width: none; }
+  .subcats::-webkit-scrollbar { display: none; }
+  .subcats button {
+    flex: none; min-height: 34px; padding: 0 12px; border-radius: 999px;
+    background: var(--bg2); border: 1px solid var(--line);
+    font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap;
+  }
+  .subcats button[aria-pressed="true"] { background: rgba(255,181,71,.15); border-color: var(--accent2); color: #fff; font-weight: 700; }
+  .lib-count { margin: 10px 2px 8px; font-size: 11.5px; color: var(--muted); }
+  .lib-list {
+    display: flex; flex-direction: column; gap: 8px;
+    max-height: 58vh; overflow-y: auto; overscroll-behavior: contain;
+    padding-right: 2px;
+  }
+  .lib-item {
+    display: block; width: 100%; text-align: left; padding: 12px;
+    border-radius: 14px; background: var(--bg2); border: 1px solid var(--line);
+    transition: border-color .15s, background .15s;
+  }
+  .lib-item:active { transform: scale(.99); }
+  .lib-item[aria-pressed="true"] { background: rgba(255,107,74,.14); border-color: var(--accent); }
+  .lib-item .top { display: flex; align-items: baseline; gap: 7px; }
+  .lib-item .no { flex: none; font-size: 11px; font-weight: 800; color: var(--accent2); }
+  .lib-item .nm { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.4; }
+  .lib-item .chk { flex: none; font-size: 11px; font-weight: 800; color: var(--accent); }
+  .lib-item .easy { display: block; margin-top: 5px; font-size: 12.5px; line-height: 1.55; color: #cfd7e8; }
+  .lib-item .use { display: block; margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+  .lib-item .kw { display: block; margin-top: 7px; font-size: 10.5px; line-height: 1.45; color: #6f7c9c; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-word; }
+
+  /* ===== 용어 사전 시트 ===== */
+  .dict-sec + .dict-sec { margin-top: 16px; }
+  .dict-sec h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 800; color: var(--accent2); }
+  .term { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .term:last-child { border-bottom: 0; }
+  .term b { display: block; font-size: 13.5px; font-weight: 700; }
+  .term span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   }
@@ -329,7 +412,47 @@
       placeholder="예: 비 오는 밤, 편의점 앞에서 노란 우산을 쓴 고양이가 하늘을 올려다본다"></textarea>
   </section>
 
-  <section class="card" id="chipGroups" aria-label="연출 옵션"></section>
+  <section class="card" id="chipGroups" aria-label="연출 옵션">
+    <div class="card-head">
+      <h2>🎛️ 연출 옵션</h2>
+      <button class="mini-btn" id="dictBtn" type="button">📖 쉬운 용어 사전</button>
+    </div>
+    <div id="chipBody"></div>
+  </section>
+
+  <!-- 방금 고른 스타일 쉽게 보기 -->
+  <section class="card peek" id="peekCard" aria-live="polite">
+    <div class="card-head" style="margin-bottom:10px">
+      <h2>👀 방금 고른 스타일 쉽게 보기</h2>
+      <button class="mini-btn" id="peekClose" type="button" aria-label="설명 박스 닫기">닫기</button>
+    </div>
+    <div id="peekBody"></div>
+  </section>
+
+  <!-- 100종 스타일·모션 도감 -->
+  <details class="card lib" id="libCard">
+    <summary>
+      <span class="lib-t">🎨 100종 스타일·모션 도감</span>
+      <span class="hint" id="libSumHint">선택 사항</span>
+    </summary>
+    <p class="lib-desc">클로드 모션 릴스 챌린지 1기 치트키 메뉴판 100종이에요. <b>Part A</b>는 그림 분위기·화풍 66종, <b>Part B</b>는 인스타 릴스에서 먹히는 움직임 34종이고, 각각 하나씩 골라요. 고른 키워드는 프롬프트에 자동으로 들어가요.</p>
+    <div class="seg" id="libSeg" role="tablist" aria-label="도감 파트 선택">
+      <button type="button" role="tab" data-part="A" aria-selected="true">Part A · 아트 66</button>
+      <button type="button" role="tab" data-part="B" aria-selected="false">Part B · 모션 34</button>
+    </div>
+    <div class="lib-picked" id="libPicked"></div>
+    <div class="search-wrap">
+      <span class="ico" aria-hidden="true">🔍</span>
+      <input type="search" id="libSearch" placeholder="검색: 수채화, 네온, 글자 튀는…" autocomplete="off" />
+    </div>
+    <div class="subcats" id="libCats" aria-label="소분류"></div>
+    <div class="lib-count" id="libCount"></div>
+    <div class="lib-list" id="libList"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn ghost" id="libDictBtn" type="button">📖 용어 사전</button>
+      <button class="btn ghost" id="libClear" type="button">선택 초기화</button>
+    </div>
+  </details>
 
   <!-- 결과 영역 -->
   <section id="resultSec" hidden>
@@ -398,6 +521,21 @@
   </div>
 </div>
 
+<!-- 쉬운 용어 사전 시트 -->
+<div class="modal-back" id="dict" role="dialog" aria-modal="true" aria-labelledby="dictTitle">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <h3 id="dictTitle">📖 쉬운 영상·디자인 용어 사전</h3>
+    <p class="desc">어려운 말을 한 줄로 풀어 놨어요. 궁금한 단어를 검색해 보세요.</p>
+    <div class="search-wrap">
+      <span class="ico" aria-hidden="true">🔍</span>
+      <input type="search" id="dictSearch" placeholder="검색: 임파스토, 구도, 키네틱…" autocomplete="off" />
+    </div>
+    <div id="dictBody"></div>
+    <button class="btn block" id="dictClose" type="button" style="margin-top:14px">닫기</button>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -420,39 +558,459 @@
   // 칩 그룹 정의 (en: Gemini에게 넘길 영어 힌트)
   const GROUPS = [
     { key: 'ratio', title: '📐 비율 / 용도', options: [
-      { id: '9:16', label: '릴스·쇼츠 9:16', w: 720, h: 1280, en: 'vertical 9:16 portrait frame (Reels/Shorts)' },
-      { id: '16:9', label: '유튜브 16:9', w: 1280, h: 720, en: 'horizontal 16:9 widescreen frame (YouTube)' },
-      { id: '1:1', label: '피드 1:1', w: 1024, h: 1024, en: 'square 1:1 frame (social feed)' },
+      { id: '9:16', label: '릴스·쇼츠 9:16', w: 720, h: 1280, en: 'vertical 9:16 portrait frame (Reels/Shorts)',
+        easy: '세로로 길쭉한 화면이에요. 폰을 세워 보는 릴스·쇼츠·틱톡에 꼭 맞아요.', use: '릴스·쇼츠·틱톡' },
+      { id: '16:9', label: '유튜브 16:9', w: 1280, h: 720, en: 'horizontal 16:9 widescreen frame (YouTube)',
+        easy: '가로로 넓은 화면이에요. TV·유튜브 본편처럼 넓게 담을 때 써요.', use: '유튜브 본편·가로 영상' },
+      { id: '1:1', label: '피드 1:1', w: 1024, h: 1024, en: 'square 1:1 frame (social feed)',
+        easy: '반듯한 정사각형 화면이에요. 인스타 피드에 올리기 좋아요.', use: '인스타 피드·카드뉴스' },
     ]},
     { key: 'angle', title: '🎥 구도 / 앵글', options: [
-      { id: 'closeup', label: '클로즈업', en: 'close-up shot' },
-      { id: 'medium', label: '미디엄샷', en: 'medium shot (waist-up framing)' },
-      { id: 'wide', label: '와이드', en: 'wide establishing shot' },
-      { id: 'low', label: '로우앵글', en: 'low-angle shot looking up at the subject' },
-      { id: 'high', label: '하이앵글', en: 'high-angle shot looking down at the subject' },
-      { id: 'pov', label: '1인칭 POV', en: 'first-person POV shot' },
+      { id: 'closeup', label: '클로즈업', en: 'close-up shot',
+        easy: '얼굴·손 같은 한 부분을 화면 가득 크게 잡는 구도예요. 표정과 감정이 잘 보여요.', use: '표정·눈물·제품 디테일' },
+      { id: 'medium', label: '미디엄샷', en: 'medium shot (waist-up framing)',
+        easy: '허리 위까지 담는 기본 구도예요. 인물과 주변 배경이 함께 보여요.', use: '인물 소개·인터뷰·일상' },
+      { id: 'wide', label: '와이드', en: 'wide establishing shot',
+        easy: '멀리서 넓게 잡는 구도예요. 장소 전체와 규모가 보여요.', use: '여행지·공간·규모 자랑' },
+      { id: 'low', label: '로우앵글', en: 'low-angle shot looking up at the subject',
+        easy: '아래에서 위로 올려다보는 구도예요. 인물이나 건물이 웅장하고 힘 있어 보여요.', use: '영웅·건물·자신감 강조' },
+      { id: 'high', label: '하이앵글', en: 'high-angle shot looking down at the subject',
+        easy: '위에서 아래로 내려다보는 구도예요. 인물이 작고 약해 보이거나 전체 배치가 보여요.', use: '어린이·음식·전체 배치' },
+      { id: 'pov', label: '1인칭 POV', en: 'first-person POV shot',
+        easy: '주인공의 눈으로 직접 보는 화면이에요. 보는 사람이 장면 속에 들어온 느낌이 들어요.', use: '체험·언박싱·몰입형' },
     ]},
     { key: 'color', title: '💡 색감 / 조명', options: [
-      { id: 'warm', label: '따뜻한 웜톤', en: 'warm golden tones, soft golden-hour light' },
-      { id: 'cool', label: '차가운 시네마틱', en: 'cool teal-blue cinematic color grade, moody low-key lighting' },
-      { id: 'neon', label: '네온 사이버', en: 'neon cyberpunk lighting, magenta and cyan glow, wet reflective surfaces' },
-      { id: 'pastel', label: '파스텔 감성', en: 'soft pastel palette, airy diffused daylight, dreamy mood' },
-      { id: 'noir', label: '흑백 느와르', en: 'black-and-white film noir, high-contrast hard shadows' },
+      { id: 'warm', label: '따뜻한 웜톤', en: 'warm golden tones, soft golden-hour light',
+        easy: '노을·전구 같은 주황·노랑 빛이에요. 포근하고 따뜻한 기분을 줘요.', use: '가족·카페·감성 브이로그' },
+      { id: 'cool', label: '차가운 시네마틱', en: 'cool teal-blue cinematic color grade, moody low-key lighting',
+        easy: '푸른색이 도는 차가운 색이에요. 영화처럼 차분하고 긴장감 있어요.', use: '스릴러·새벽·회상' },
+      { id: 'neon', label: '네온 사이버', en: 'neon cyberpunk lighting, magenta and cyan glow, wet reflective surfaces',
+        easy: '자홍·청록 네온이 젖은 바닥에 반짝이는 화면이에요. 미래 도시 느낌이에요.', use: 'AI·게임·음악·나이트' },
+      { id: 'pastel', label: '파스텔 감성', en: 'soft pastel palette, airy diffused daylight, dreamy mood',
+        easy: '연한 파랑·분홍 같은 부드러운 색이에요. 가볍고 몽글몽글한 기분이에요.', use: '뷰티·육아·감성 일상' },
+      { id: 'noir', label: '흑백 느와르', en: 'black-and-white film noir, high-contrast hard shadows',
+        easy: '색을 빼고 검정·회색만 남겨요. 짙은 그림자로 옛 탐정 영화 같은 분위기예요.', use: '고백·비밀·심리' },
     ]},
     { key: 'style', title: '🎨 스타일 / 느낌', options: [
-      { id: 'live', label: '실사 영화', en: 'photorealistic live-action cinematic film still, shot on 35mm film' },
-      { id: 'paper', label: '페이퍼컷 종이공예', en: 'layered paper-cut craft diorama, handmade paper textures, stop-motion look' },
-      { id: '3d', label: '3D 애니메이션', en: 'stylized 3D animated feature film look, soft global illumination' },
-      { id: 'anime2d', label: '감성 2D 애니', en: 'hand-drawn 2D anime style, emotional atmosphere, painterly backgrounds' },
-      { id: 'watercolor', label: '수채화 일러스트', en: 'watercolor illustration, soft bleeding pigments, visible paper texture' },
+      { id: 'live', label: '실사 영화', en: 'photorealistic live-action cinematic film still, shot on 35mm film',
+        easy: '진짜 카메라로 찍은 듯한 사진이에요. 실제 배우·실제 배경 같은 느낌이에요.', use: '제품·인물·실사 광고' },
+      { id: 'paper', label: '페이퍼컷 종이공예', en: 'layered paper-cut craft diorama, handmade paper textures, stop-motion look',
+        easy: '색종이를 오려 여러 겹 쌓은 입체 그림이에요. 손으로 만든 장난감 같아요.', use: '동화·설명·아이 콘텐츠' },
+      { id: '3d', label: '3D 애니메이션', en: 'stylized 3D animated feature film look, soft global illumination',
+        easy: '디즈니·픽사처럼 매끈한 입체 애니메이션이에요.', use: '캐릭터·브랜드·교육' },
+      { id: 'anime2d', label: '감성 2D 애니', en: 'hand-drawn 2D anime style, emotional atmosphere, painterly backgrounds',
+        easy: '일본 애니처럼 손으로 그린 2D 그림이에요. 감정과 분위기가 섬세해요.', use: '일상·청춘·감정 표현' },
+      { id: 'watercolor', label: '수채화 일러스트', en: 'watercolor illustration, soft bleeding pigments, visible paper texture',
+        easy: '물감이 번진 부드러운 그림이에요. 종이 질감이 살아 있어요.', use: '에세이·힐링·동화' },
     ]},
     { key: 'target', title: '🤖 타겟 영상 AI', options: [
-      { id: 'seedance', label: 'Seedance' },
-      { id: 'veo', label: 'Google Flow(Veo)' },
-      { id: 'generic', label: '범용' },
+      { id: 'seedance', label: 'Seedance',
+        easy: '바이트댄스의 영상 AI예요. 짧고 간결한 영어 한 단락으로 프롬프트를 써 줘요.', use: '짧은 5초 영상' },
+      { id: 'veo', label: 'Google Flow(Veo)',
+        easy: '구글 Veo용이에요. 카메라·빛·소리까지 자세히 쓴 긴 영어 문단으로 써 줘요.', use: '8초 시네마틱 영상' },
+      { id: 'generic', label: '범용',
+        easy: '런웨이·클링·소라 등 어디에나 붙여도 되는 일반형 프롬프트예요.', use: '어느 AI든' },
     ]},
   ];
-  const DEFAULT_SEL = { ratio: '9:16', angle: 'medium', color: 'warm', style: 'live', target: 'generic' };
+  const DEFAULT_SEL = { ratio: '9:16', angle: 'medium', color: 'warm', style: 'live', target: 'generic', styleArt: null, motion: null };
+
+  // ===================== 100종 스타일·모션 도감 데이터 =====================
+  // Part A: 아트·분위기 66종 (9개 소분류) / Part B: 인스타 릴스 모션 34종 (5개 소분류)
+  const LIB_A_CATS = ['회화·수채화·드로잉', '레트로·빈티지 게이밍', '아날로그 수작업·공예', '만화·애니메이션', '모던 그래픽 디자인', '사이버·테크놀로지', '자연·유기적 추상', '특수 질감·판타지 공예', '시네마틱·흑백 미학'];
+  const LIB_B_CATS = ['0초 후킹·타이포', '매출·데이터 인포그래픽', '스마트폰 UI·알림 목업', '스티커·이모지 바운스', '브랜딩·인트로/엔딩'];
+
+  const LIB_A = [
+    // 1. 회화 & 수채화 & 드로잉
+    { n: 1, c: 0, name: '수채화 번짐', use: '감성 에세이 · 일상 브이로그 · 힐링',
+      kw: 'Soft watercolor bleeding, fluid wet-on-wet paint edges, pastel wash',
+      easy: '물을 많이 섞은 물감이 종이에 번진 듯 뽀얗고 부드러운 그림이에요. 선이 또렷하지 않고 색이 스며들어요.' },
+    { n: 2, c: 0, name: '유채화 임파스토', use: '묵직한 동기부여 · 예술 철학 · 명언',
+      kw: 'Thick textured oil impasto painting, visible palette knife strokes',
+      easy: '물감을 두껍게 얹어 붓 자국이 살아 있는 입체 유화 느낌이에요. 손으로 만지면 울퉁불퉁할 것 같아요.' },
+    { n: 3, c: 0, name: '한국 전통 수묵 담채', use: '고전 문학 · 차분한 명상 · 시니어',
+      kw: 'Traditional East Asian ink wash painting, Sumi-e brush strokes, rice paper texture',
+      easy: '붓에 먹을 묻혀 한 번에 그은 동양화예요. 여백이 많고 색은 은은하게 한 겹만 올려요.' },
+    { n: 4, c: 0, name: '크레용 동화책 일러스트', use: '동심 · 따뜻한 가족 · 초보자 가이드',
+      kw: "Textured wax crayon children's book illustration, naive storybook art",
+      easy: '아이가 크레용으로 그린 듯 거친 동화책 그림이에요. 선이 삐뚤빼뚤하고 색이 진해요.' },
+    { n: 5, c: 0, name: '오일 파스텔 질감', use: '아늑한 카페 · 감성 책 소개 · 브런치',
+      kw: 'Creamy oil pastel drawing, rich blended pigment texture, warm paper grain',
+      easy: '오일 파스텔을 손으로 문지른 듯 몽글몽글한 질감이에요. 가루가 살짝 보여요.' },
+    { n: 6, c: 0, name: '목탄 크로키 & 스케치', use: '날것의 생각 · 거친 스케치 · 비밀 노트',
+      kw: 'Expressive charcoal rough gesture sketch, smudged carbon dust texture',
+      easy: '숯으로 빠르게 휘갈긴 듯 거칠고 검은 선이에요. 손때가 묻은 듯 흐리게 번져요.' },
+    { n: 7, c: 0, name: '펜 & 잉크 세밀화', use: '전문 지식 · 건축 · 정밀 가이드',
+      kw: 'Detailed botanical fine liner ink cross-hatching, vintage etching',
+      easy: '가는 펜으로 선을 촘촘히 그어 만든 정밀한 그림이에요. 옛 백과사전 삽화 같은 느낌이에요.' },
+    // 2. 레트로 & 빈티지 게이밍
+    { n: 8, c: 1, name: '16비트 레트로 픽셀 RPG', use: '퀘스트 달성 · 게임화 팁 · 성장 서사',
+      kw: '16-bit retro SNES pixel art, nostalgic JRPG game animation, sprite motion',
+      easy: '옛 슈퍼패미컴 게임 화면처럼 네모난 점으로 그린 그림이에요. 캐릭터가 통통 튀는 느낌이에요.' },
+    { n: 9, c: 1, name: '8비트 아케이드 도트', use: '단순 명쾌한 규칙 · 승리 · 레벨업',
+      kw: '8-bit classic arcade pixel graphics, chiptune era bold scanlines',
+      easy: '더 굵고 단순한 점으로 만든 아주 옛날 오락실 게임 화면이에요. 색이 몇 가지 안 되고 선이 각져요.' },
+    { n: 10, c: 1, name: '게임보이 모노크롬', use: '힙한 긱 감성 · 빈티지 테크',
+      kw: 'Original Game Boy 4-shade greenish-yellow LCD matrix monochrome display',
+      easy: '1990년대 게임보이 액정처럼 초록빛이 도는 네 가지 색만으로 만든 화면이에요.' },
+    { n: 11, c: 1, name: 'CRT 모니터 스캔라인', use: '레트로 컴퓨터 · 해킹 · 추억 소환',
+      kw: 'CRT monitor curved screen, glowing phosphor scanlines, chromatic aberration',
+      easy: '옛 브라운관 TV처럼 가로줄이 보이고 가장자리가 볼록하게 휘어요. 빛이 번지듯 번쩍여요.' },
+    { n: 12, c: 1, name: '90년대 신스웨이브 네온', use: '야간 드라이브 · 트렌디 비즈니스',
+      kw: '80s Synthwave aesthetic, glowing neon grid horizon, wireframe magenta retro',
+      easy: '1980년대 SF 영화 포스터처럼 자홍색·청록색 네온 선과 격자 바닥이 깔린 밤 풍경이에요.' },
+    { n: 13, c: 1, name: '로우폴리 레트로 3D', use: '90년대 플스1 감성 · 힙한 3D',
+      kw: 'PS1 era low-poly 3D flat shaded polygon geometry, retro game console look',
+      easy: '플레이스테이션1 초기 3D 게임처럼 면이 각지고 색이 평평한 입체 그래픽이에요.' },
+    { n: 14, c: 1, name: '네오지오 대전격투 UI', use: '강력한 라이벌 비교 · 승부 · 결단',
+      kw: '90s fighting game HUD, dynamic VS screen typography, flaming impact',
+      easy: "옛 대전 격투 게임의 'VS' 화면처럼 큰 글씨와 불꽃으로 강하게 대비시키는 연출이에요." },
+    // 3. 아날로그 수작업 & 공예 질감
+    { n: 15, c: 2, name: '종이 오리기 페이퍼컷', use: '층층이 쌓인 입체감 · 정갈한 정리',
+      kw: 'Multi-layered paper cut craft, clean drop shadows, colorful cardstock',
+      easy: '색종이를 여러 겹 오려 층층이 쌓아 만든 입체 그림이에요. 겹친 종이 그림자가 아래로 떨어져요.' },
+    { n: 16, c: 2, name: '찰흙 클레이메이션', use: '친근하고 유쾌한 설명 · 캐릭터',
+      kw: 'Stop-motion handmade plasticine claymation, tactile organic thumbprints',
+      easy: '찰흙 인형을 조금씩 움직여 찍은 듯한 영상이에요. 표면에 손자국이 남아 있어요.' },
+    { n: 17, c: 2, name: '칠판 분필 드로잉', use: '강의 · 수학/통계 설명 · 학교 콘셉트',
+      kw: 'Chalkboard dusty slate blackboard drawing, powdered white chalk lettering',
+      easy: '학교 칠판에 하얀 분필로 쓴 글씨와 그림이에요. 분필 가루가 뿌옇게 날려요.' },
+    { n: 18, c: 2, name: '우키요에 일본 목판화', use: '독특한 미학 · 파도 · 강렬한 대비',
+      kw: 'Japanese Ukiyo-e woodblock print, bold contour lines, mineral color wash',
+      easy: '일본 옛 판화처럼 굵은 검은 테두리 안에 색을 평평하게 채운 그림이에요. 파도 그림이 대표적이에요.' },
+    { n: 19, c: 2, name: '빈티지 잡지 콜라주', use: '힙한 매거진 · 패션 · 아이디어 조합',
+      kw: 'Punk Dadaist mixed-media magazine collage, torn paper clippings cutouts',
+      easy: '잡지에서 오려 낸 사진과 글자를 아무렇게나 붙여 만든 콜라주예요. 찢긴 종이 가장자리가 보여요.' },
+    { n: 20, c: 2, name: '양모 펠트 인형 니들', use: '포근하고 따뜻한 위로 · 아동 타깃',
+      kw: 'Needle felted wool textured craft, soft fuzzy fiber material, cozy lighting',
+      easy: '바늘로 양털을 찔러 만든 털인형 느낌이에요. 보송보송하고 가장자리가 폭신해요.' },
+    { n: 21, c: 2, name: '스테인드글라스 유리', use: '화려한 깨달음 · 영감 · 반짝임',
+      kw: 'Cathedral stained glass art, dark leaded soldering lines, vibrant sunbeam light',
+      easy: '교회 창문의 색유리처럼 검은 납선으로 조각을 나누고 뒤에서 빛이 비치는 화면이에요.' },
+    // 4. 만화 & 애니메이션 사조
+    { n: 22, c: 3, name: '80년대 셀 애니메이션', use: '레트로 시티팝 · 감성 릴스',
+      kw: '1980s retro Japanese cel animation, city pop anime pastel tone, soft bloom',
+      easy: '1980년대 일본 애니메이션처럼 색을 투명 셀에 칠해 찍은 듯 부드러운 색이에요. 도시 야경과 잘 어울려요.' },
+    { n: 23, c: 3, name: '1930년대 러버호스 카툰', use: '빈티지 디즈니 감성 · 유쾌한 풍자',
+      kw: '1930s rubber-hose vintage cartoon animation, grainy film grain, bouncy limbs',
+      easy: '미키마우스 초기처럼 팔다리가 고무줄처럼 늘어나는 옛 흑백 만화예요.' },
+    { n: 24, c: 3, name: '일본 망가 하프톤 스크린톤', use: '극적인 스토리텔링 · 만화 컷 분할',
+      kw: 'Black and white manga screentone dots, dramatic ink speed lines, comic action',
+      easy: '만화 원고처럼 작은 점을 촘촘히 찍어 회색을 만든 흑백 그림이에요. 속도감 있는 집중선이 있어요.' },
+    { n: 25, c: 3, name: '미국 팝아트 리히텐슈타인', use: '강렬한 풍자 · 바이럴 이슈 전달',
+      kw: '1960s Pop Art comic, bold Ben-Day halftone dots, primary colors',
+      easy: '1960년대 팝아트처럼 빨강·노랑·파랑 원색과 굵은 검은 테두리, 큰 점무늬로 채운 만화 그림이에요.' },
+    { n: 26, c: 3, name: '프랑스 그래픽노블 (BD)', use: '세련된 인문학 · 감각적인 세계관',
+      kw: 'Ligne claire French comic art, clear distinct line weights, flat elegant palette',
+      easy: '유럽 만화처럼 선 굵기가 일정하고 색을 평평하게 칠한 세련된 그림이에요.' },
+    { n: 27, c: 3, name: '손그림 애니 자연 풍경화', use: '잔잔한 위로 · 자연주의 · 힐링 서사',
+      kw: 'Hand-painted Japanese animation lush countryside background, soft painterly clouds',
+      easy: '지브리 애니 배경처럼 손으로 물감을 칠한 풍경이에요. 구름과 잎사귀가 촉촉해요.' },
+    { n: 28, c: 3, name: '다크 그래픽노블 누아르', use: '문제점 고발 · 위기감 조성 · 스릴러',
+      kw: 'High-contrast black and white noir graphic novel, stark ink shadows, splash of red',
+      easy: '흑백 만화에 검은 그림자가 강하게 드리우고, 포인트로 붉은색 한 점만 들어가는 긴장감 있는 화면이에요.' },
+    // 5. 모던 그래픽 디자인 & 사조
+    { n: 29, c: 4, name: '스위스 인터내셔널 타이포', use: '극도의 신뢰감 · 명확한 정보 전달',
+      kw: 'Swiss Style International Typographic Style, clean grid, Helvetica minimalism',
+      easy: '헬베티카 같은 깔끔한 글꼴을 격자에 반듯하게 배치한 스위스 디자인이에요. 장식 없이 정보만 또렷해요.' },
+    { n: 30, c: 4, name: '바우하우스 기하학 모션', use: '구조적 사고 · 디자인 원리 강의',
+      kw: 'Bauhaus geometric constructivism, primary shapes circle square triangle bold',
+      easy: '원·네모·세모 같은 기본 도형만으로 만든 1920년대 바우하우스 디자인이에요. 원색이 강해요.' },
+    { n: 31, c: 4, name: '멤피스 80s 팝 패턴', use: '통통 튀는 재미 · 이벤트 공지',
+      kw: 'Memphis Milano design movement, playful geometric squiggles, pastel patterns',
+      easy: '1980년대 멤피스 디자인처럼 물결·물방울·격자를 알록달록 섞은 장난스러운 무늬예요.' },
+    { n: 32, c: 4, name: '브루탈리즘 원초적 타이포', use: '힙한 Z세대 타깃 · 직설적 팩트 폭격',
+      kw: 'Web brutalism raw unpolished aesthetic, monospace font, high-contrast neon',
+      easy: '꾸미지 않은 듯 투박한 화면에 타자기 글꼴과 형광색을 강하게 대비시킨 스타일이에요.' },
+    { n: 33, c: 4, name: '아르데코 골드 & 블랙', use: '럭셔리 브랜딩 · 프리미엄 멤버십',
+      kw: '1920s Art Deco luxury glamour, symmetrical geometric gold filigree on black',
+      easy: '1920년대 사치스러운 장식처럼 검은 바탕에 금색 기하학 무늬를 좌우대칭으로 넣은 고급스러운 화면이에요.' },
+    { n: 34, c: 4, name: '미니멀 플랫 디자인', use: '깔끔한 IT 서비스 소개 · 기능 요약',
+      kw: 'Modern Scandinavian flat graphic design, generous negative space, soft tones',
+      easy: '그림자와 질감을 빼고 색면과 여백만 남긴 깔끔한 앱 화면 스타일이에요. 색이 은은해요.' },
+    { n: 35, c: 4, name: '옵티컬 아트 (착시 모션)', use: '시선 고정 · 호기심 유발 · 퀴즈',
+      kw: 'Op Art optical illusion kinetic patterns, black and white mesmerizing wave',
+      easy: '흑백 물결무늬가 흔들리는 것처럼 보이는 착시 그림이에요. 눈을 떼기 어려워요.' },
+    // 6. 사이버 & 테크놀로지
+    { n: 36, c: 5, name: '사이버펑크 네온 시티', use: '미래 트렌드 · AI 기술 · 코딩',
+      kw: 'Cyberpunk neon dark gritty tech, glowing cyan and magenta reflection wires',
+      easy: '비에 젖은 미래 도시에 청록·자홍 네온이 번지는 화면이에요. 어둡고 지저분한데 화려해요.' },
+    { n: 37, c: 5, name: '홀로그램 글리치', use: '오류 수정 · 비밀 폭로 · 최신 AI',
+      kw: 'Sci-fi volumetric hologram glitch, chromatic aberration data distortion',
+      easy: '공중에 뜬 3D 홀로그램이 신호가 깨진 듯 색이 어긋나며 떨리는 효과예요.' },
+    { n: 38, c: 5, name: '건축 청사진 블루프린트', use: '시스템 구축 · 비즈니스 구조 설계',
+      kw: 'Architectural blueprint drafting schematic, white grid on deep cyan blue, technical',
+      easy: '설계도면처럼 파란 바탕에 흰 격자선과 치수선을 그린 도면 스타일이에요.' },
+    { n: 39, c: 5, name: '매트릭스 디지털 레인', use: '데이터 분석 · 해킹 · 백엔드 로직',
+      kw: 'Digital green binary rain cascade, terminal phosphor matrix stream, monospace',
+      easy: '영화 매트릭스처럼 검은 화면에 초록 글자가 비처럼 쏟아지는 화면이에요.' },
+    { n: 40, c: 5, name: '공상과학 HUD 인터페이스', use: '대시보드 설명 · 생산성 도구 추천',
+      kw: 'Sci-fi heads-up display interface, high-tech telemetry circular dials gauges',
+      easy: 'SF 영화 조종석 계기판처럼 원형 게이지와 수치가 떠 있는 투명 화면이에요.' },
+    { n: 41, c: 5, name: '3D 와이어프레임 매트릭스', use: '뼈대 기획 · 프레임워크 설명',
+      kw: 'Retro 3D vector wireframe mesh grid, glowing green vector monitor lines',
+      easy: '입체 물체를 겉면 없이 선(뼈대)만 남겨 초록 격자로 그린 옛 3D 그래픽이에요.' },
+    { n: 42, c: 5, name: '양자역학 파티클 네트워크', use: '연결성 · 커뮤니티 · 네트워킹',
+      kw: 'Glowing luminous quantum particle network, interconnected nodes, plexus',
+      easy: '작은 빛 점들이 선으로 연결된 네트워크 그림이에요. 정보와 연결 느낌을 줘요.' },
+    // 7. 자연 & 유기적 추상 물질
+    { n: 43, c: 6, name: '유체 마블링 리퀴드', use: '창의성 발현 · 유연한 사고 · 아이디어',
+      kw: 'Fluid colorful acrylic paint marbling, mesmerizing liquid swirl vortex motion',
+      easy: '물감을 물 위에 떨어뜨려 소용돌이무늬를 만든 화면이에요. 색이 계속 흘러 움직여요.' },
+    { n: 44, c: 6, name: '크리스탈 프리즘 굴절', use: '명쾌한 인사이트 · 반짝이는 발견',
+      kw: 'Prismatic crystal dispersion, rainbow light refractions, glossy glass caustics',
+      easy: '유리·크리스탈에 빛이 통과하며 무지개색으로 갈라지는 반짝이는 화면이에요.' },
+    { n: 45, c: 6, name: '우주 은하수 성운', use: '거대한 비전 · 동기부여 · 무한한 가능성',
+      kw: 'Deep space cosmic nebula galaxy swirl, stardust glowing interstellar clouds',
+      easy: '우주 성운(별과 가스 구름)이 소용돌이치는 깊고 신비로운 화면이에요.' },
+    { n: 46, c: 6, name: '몽환적인 스모크 & 연기', use: '은밀한 팁 · 미스터리 해소',
+      kw: 'Ethereal flowing colorful smoke tendrils, smooth atmospheric vapor trails',
+      easy: '색깔 연기가 물결처럼 흐르는 화면이에요. 안개처럼 뿌옇고 은밀한 느낌이에요.' },
+    { n: 47, c: 6, name: '사막 모래 언덕 물결', use: '시간의 축적 · 끈기 · 꾸준함',
+      kw: 'Wind-swept desert sand dunes, smooth hypnotic wave ripples, golden hour warmth',
+      easy: '바람에 다듬어진 사막 모래언덕의 매끈한 곡선이에요. 노을 빛이 따뜻해요.' },
+    { n: 48, c: 6, name: '오로라 노던라이트', use: '환상적인 성공 · 기적 같은 결과',
+      kw: 'Aurora borealis emerald night sky shimmer, dancing polar light curtains',
+      easy: '북극 밤하늘의 오로라처럼 초록·보라 빛 커튼이 흔들리는 화면이에요.' },
+    { n: 49, c: 6, name: '식물 표본 보태니컬', use: '친환경 라이프 · 자연치유 · 건강',
+      kw: 'Pressed dried herbarium botanical specimen, antique parchment paper, delicate veins',
+      easy: '오래된 종이에 말린 식물 표본을 붙여 둔 듯한 그림이에요. 잎맥이 가늘게 보여요.' },
+    { n: 50, c: 6, name: '녹아내리는 메탈 수은', use: '미래적 힙스터 · 테크 브랜딩',
+      kw: 'Liquid molten chrome mercury blob, dynamic reflective metallic surface',
+      easy: '거울 같은 금속(크롬)이 물처럼 녹아 흐르는 매끈하고 반짝이는 입체예요.' },
+    // 8. 특수 질감 & 판타지 공예
+    { n: 51, c: 7, name: '아이소메트릭 클레이 3D', use: '귀여운 오피스 모형 · 공간 연출',
+      kw: 'Cute isometric miniature 3D clay render, matte plasticine texture, soft studio light',
+      easy: '위에서 비스듬히 내려다본 작은 찰흙 모형이에요. 귀엽고 말랑해 보여요.' },
+    { n: 52, c: 7, name: '스팀펑크 황동 태엽장치', use: '복잡한 프로세스 자동화 설명',
+      kw: 'Steampunk Victorian brass clockwork gears, spinning cogs, polished copper pistons',
+      easy: '증기기관 시대 상상 속 기계처럼 놋쇠 톱니바퀴와 태엽이 돌아가는 화면이에요.' },
+    { n: 53, c: 7, name: '중세 양피지 고지도 판타지', use: '로드맵 제시 · 탐험 · 창업 여정',
+      kw: 'Medieval fantasy adventure map, aged cracked vellum parchment, compass rose',
+      easy: '낡은 양피지에 그린 옛 판타지 지도예요. 가장자리에 나침반과 괴물 그림이 있어요.' },
+    { n: 54, c: 7, name: '종이접기 오리가미 기하학', use: '간결한 변신 · 구조 전환',
+      kw: 'Crisp geometric origami folded paper sculpture, sharp angular paper creases',
+      easy: '종이를 각지게 접어 만든 입체 조형이에요. 선이 날카롭고 그림자가 또렷해요.' },
+    { n: 55, c: 7, name: '타로카드 신비주의 일러스트', use: '운명 · 심리테스트 · 성향 분석',
+      kw: 'Esoteric mystical Tarot card engraving, ornate celestial gold border, celestial moon',
+      easy: '타로카드처럼 금색 테두리와 별·달 문양이 들어간 신비로운 판화 그림이에요.' },
+    { n: 56, c: 7, name: '가죽 불도장 음각', use: '장인 정신 · 고급 노하우 · 신뢰',
+      kw: 'Rich brown saddle leather texture, debossed pressed hot gold foil branding stamp',
+      easy: '두꺼운 가죽에 금색 글씨를 눌러 찍은 듯한 고급스러운 질감이에요.' },
+    { n: 57, c: 7, name: '자수 & 십자수 스티치', use: '한 땀 한 땀 정성 · 핸드메이드',
+      kw: 'Detailed embroidery needlework stitching, woven cross-stitch textile fabric threads',
+      easy: '바늘과 실로 한 땀 한 땀 수놓은 천 느낌이에요. 실 올이 도드라져 보여요.' },
+    { n: 58, c: 7, name: '네온 글로우 블랙라이트', use: '클럽 감성 · Z세대 파티 · 축제',
+      kw: 'Fluorescent UV blacklight neon paint glow, vivid rave party luminescence on dark',
+      easy: '클럽 암전 속 형광 물감이 자외선에 빛나는 듯한 강렬한 네온이에요.' },
+    // 9. 시네마틱 & 흑백 미학
+    { n: 59, c: 8, name: '1920년대 무성영화 자막 카드', use: '레트로 개그 · 유쾌한 반전',
+      kw: '1920s vintage silent film intertitle card, ornate Victorian border, monochrome grain',
+      easy: '옛 무성영화 중간에 나오는 대사 카드처럼 장식 테두리와 거친 필름 질감의 흑백 화면이에요.' },
+    { n: 60, c: 8, name: '섀도우 퍼핏 그림자 인형극', use: '심리 우화 · 은유적 스토리텔링',
+      kw: 'Traditional backlit shadow puppet theater, delicate paper silhouettes against warm light',
+      easy: '뒤에서 빛을 비춰 종이 인형 그림자만 비치는 인형극 화면이에요.' },
+    { n: 61, c: 8, name: '필름 누아르 블라인드 조명', use: '비밀 상담 · 고백 · 깊은 고민',
+      kw: 'Film Noir Venetian blind light slats, dramatic chiaroscuro contrast shadow cast',
+      easy: '느와르 영화처럼 블라인드 틈으로 빛이 줄무늬로 들어와 얼굴을 갈라 놓는 조명이에요.' },
+    { n: 62, c: 8, name: '앤틱 인그레이빙 동판화', use: '백과사전 · 공신력 있는 논문 인용',
+      kw: '19th-century copperplate encyclopedic scientific engraving, fine hatch lines',
+      easy: '19세기 백과사전 삽화처럼 가는 선을 수없이 그어 새긴 흑백 판화예요.' },
+    { n: 63, c: 8, name: '모노크롬 미니멀 라인아트', use: '세련된 뷰티 · 감각적 패션',
+      kw: 'Ultra-minimalist continuous one-line ink contour art, elegant flowing curves',
+      easy: '한 번에 쭉 그은 가는 선 하나로 윤곽만 표현한 흑백 그림이에요. 여백이 많아요.' },
+    { n: 64, c: 8, name: '로모 카메라 빈티지 비네팅', use: '레트로 감성 사진첩 · 추억',
+      kw: 'Lomo analog toy camera snapshot, heavy vignetting, saturated high-contrast bleed',
+      easy: '장난감 카메라로 찍은 듯 모서리가 어둡게 죽고 색이 진하게 번진 사진이에요.' },
+    { n: 65, c: 8, name: 'X-Ray 방사선 투과', use: '내부 분석 · 해부학적 해설 · 진단',
+      kw: 'Medical scientific X-ray radiographic inversion, luminous bones on dark blue',
+      easy: '병원 엑스레이처럼 뼈대 구조가 푸른 빛으로 비치는 흑백 화면이에요.' },
+    { n: 66, c: 8, name: '블루스케일 시아노타입 청사진', use: '감성적 사진 전시 · 아날로그 인화',
+      kw: '19th-century cyanotype sun print, deep Prussian blue emulsion, sun-exposed paper',
+      easy: '햇빛에 감광지를 말려 만든 19세기 청사진처럼 파란 바탕에 흰 형체가 남은 인화예요.' },
+  ];
+
+  const LIB_B = [
+    // 1. 0초 후킹 & 타이포그래피
+    { n: 67, c: 0, name: '키네틱 타이포 팡팡 바운스', use: '첫 1초 시선 강탈 · 핵심 메시지',
+      kw: 'Explosive kinetic typography, energetic elastic bounce in on beat, text zoom pulse',
+      easy: '글자가 음악 박자에 맞춰 팡팡 튀어 오르며 움직이는 자막 효과예요.' },
+    { n: 68, c: 0, name: '글리치 & 노이즈 깜빡임', use: '충격적 사실 · 오류 경고 · 긴급',
+      kw: 'Heavy digital glitch text distortion, RGB split displacement, screen flicker shake',
+      easy: '화면이 고장 난 듯 글자가 어긋나고 지지직거리며 깜빡이는 효과예요.' },
+    { n: 69, c: 0, name: '형광펜 하이라이트 슥 긋기', use: '핵심 키워드 강조 · 요점 정리',
+      kw: 'Animated fluorescent yellow marker pen stroke highlight revealing under text',
+      easy: '중요한 단어 위에 노란 형광펜이 슥 그어지며 강조되는 효과예요.' },
+    { n: 70, c: 0, name: '네온 간판 찌릿 켜지는 타이포', use: '야간 릴스 · 브랜드명 각인',
+      kw: 'Flickering neon sign tube lighting up with electric buzz pulse and glow',
+      easy: '가게 네온 간판이 지지직 켜지듯 글자가 깜빡이며 켜지는 효과예요.' },
+    { n: 71, c: 0, name: '타자기 자판 타이핑 효과', use: '진솔한 고백 · 정보 한 글자씩 전달',
+      kw: 'Smooth typewriter character-by-character text reveal with blinking terminal cursor',
+      easy: '글자가 한 자 한 자 타자기 치듯 나타나고 커서가 깜빡이는 효과예요.' },
+    { n: 72, c: 0, name: '빅 폰트 화면 밀어내기', use: '반전 전개 · 주제 전환',
+      kw: 'Massive bold typography sliding in horizontally pushing previous screen away',
+      easy: '큰 글씨가 옆에서 밀고 들어와 이전 화면을 밀어내며 장면이 바뀌는 전환이에요.' },
+    { n: 73, c: 0, name: '숫자 롤링 슬롯머신 카운터', use: '통계 수치 강조 · 날짜 공개',
+      kw: 'Fast vertical slot machine rolling digits counter settling into target number',
+      easy: '슬롯머신처럼 숫자가 빠르게 돌다가 원하는 숫자에서 멈추는 효과예요.' },
+    { n: 74, c: 0, name: '자막 줌인 펀치 컷', use: '결정적 한마디 · 강조 어휘',
+      kw: 'Instant punch zoom-in on impactful keyword followed by rhythmic screen shake',
+      easy: '중요한 한마디에서 화면이 확 당겨지고 흔들리는 강조 연출이에요.' },
+    // 2. 매출 & 실적 & 데이터 인포그래픽
+    { n: 75, c: 1, name: '매출 수직상승 네온 라인차트', use: '월매출 자랑 · 채널 떡상 인증',
+      kw: 'Glowing neon green line graph surging upward with particle spark tail trail',
+      easy: '초록 네온 꺾은선이 위로 솟구치며 불티를 튀기는 그래프예요.' },
+    { n: 76, c: 1, name: '팔로워/수익 폭풍 카운트업', use: '팔로워 1만 달성 · 누적 조회수',
+      kw: 'Explosive digital number count-up from 0 to 100,000 with speed easing decel',
+      easy: '0부터 목표 숫자까지 순식간에 올라가는 숫자 카운터예요. 팔로워·매출 자랑에 써요.' },
+    { n: 77, c: 1, name: '원형 도넛 게이지 차오르기', use: '비율 비교 · 성공 확률 99%',
+      kw: 'Circular donut progress ring gauge rapidly filling up from 0% to 95% with label',
+      easy: '동그란 원 테두리가 0%에서 목표치까지 차오르는 효과예요. 비율·달성률을 보여 줘요.' },
+    { n: 78, c: 1, name: '비교 막대그래프 성장 모션', use: '타사 대비 성과 · 비포/애프터',
+      kw: '3D bar chart pillars growing upward sequentially comparing Before vs After',
+      easy: '막대그래프 기둥이 하나씩 쭉 올라가며 전후·경쟁사와 비교해 주는 효과예요.' },
+    { n: 79, c: 1, name: '100% 달성 프로그레스 바 충전', use: '과제 달성률 · 프로젝트 마감',
+      kw: 'Sleek gradient progress bar filling from left to right with success sparkle ping',
+      easy: '가로 막대가 왼쪽에서 오른쪽으로 꽉 차며 반짝 터지는 달성 효과예요.' },
+    { n: 80, c: 1, name: '주식 캔들스틱 양봉 떡상', use: '재테크 · 성장률 · 폭발적 반응',
+      kw: 'Financial bullish green candlestick chart forming rapidly breaking resistance',
+      easy: '주식 차트의 초록 봉(캔들)이 계단처럼 올라가며 고점을 뚫는 모션이에요.' },
+    { n: 81, c: 1, name: '고객 만족도 별점 5개 팡팡', use: '수강 후기 · 고객 평점 인증',
+      kw: '5 gold stars popping up one by one with cheerful bounce and glitter burst',
+      easy: '금색 별 5개가 하나씩 통통 튀어 오르며 반짝이는 후기 인증 효과예요.' },
+    { n: 82, c: 1, name: '배터리 1%에서 100% 급속 완충', use: '에너지 충전 · 생산성 혁신',
+      kw: 'Minimal phone battery icon surging from red 1% to glowing green 100% charge',
+      easy: '빨간 배터리 1%가 초록 100%까지 순식간에 차는 애니메이션이에요.' },
+    // 3. 스마트폰 UI & 알림 목업
+    { n: 83, c: 2, name: '카카오톡 입금/후기 알림 팝업', use: '정산 내역 · 실시간 고객 반응',
+      kw: 'Realistic iOS mobile push notification banner sliding down from top with chime',
+      easy: '폰 화면 위로 실제 앱 알림 배너가 슬라이드로 내려오는 연출이에요.' },
+    { n: 84, c: 2, name: '인스타그램 DM 알림 배너 뿅', use: '협업 문의 폭주 · 문의 안내',
+      kw: 'Instagram DM bubble popup bouncing onto screen with heart icon badge',
+      easy: '메시지 풍선이 통통 튀어 들어오며 하트 배지가 뜨는 DM 알림 연출이에요.' },
+    { n: 85, c: 2, name: '스마트폰 홈 화면 앱 클릭 전환', use: '유용한 앱 소개 · 웹사이트 가이드',
+      kw: 'Clean smartphone mockup finger tap on app icon with smooth zoom expansion',
+      easy: '폰 목업에서 손가락이 앱 아이콘을 누르면 화면이 확대되어 넘어가는 연출이에요.' },
+    { n: 86, c: 2, name: '결제 승인 체크마크 띵', use: '주문 완료 · 자동화 결제 성공',
+      kw: 'Crisp animated circular green checkmark drawing in with satisfying scale pop',
+      easy: '초록 동그라미 체크가 그려지며 띵 하고 커지는 결제 완료 표시예요.' },
+    { n: 87, c: 2, name: '알람 시계 진동 & 벨 모션', use: '모닝 루틴 · 마감 임박 알림',
+      kw: 'Vibrating analog bell alarm clock shaking violently with ringing sound waves',
+      easy: '탁상 알람시계가 부르르 떨리며 종이 울리는 모션이에요.' },
+    { n: 88, c: 2, name: '검색창에 키워드 자동완성', use: '질문 던지기 · 문제점 검색',
+      kw: 'Google style search bar with realistic text typing and dropdown autocomplete tap',
+      easy: '검색창에 글자가 타이핑되고 아래로 추천 검색어 목록이 내려오는 연출이에요.' },
+    // 4. 시선 강탈 스티커 & 바운스 이모지
+    { n: 89, c: 3, name: '불꽃 이모지 활활 타오르기', use: '화제성 폭발 · 열정적인 다짐',
+      kw: 'Animated 3D fire flame emoji bursting into roaring flames with rising sparks',
+      easy: '불꽃 이모지가 활활 타오르며 불티가 위로 튀는 3D 모션이에요.' },
+    { n: 90, c: 3, name: '빨간색 경고 느낌표 펄스', use: '흔한 실수 주의 · 이것만은 제발',
+      kw: 'Pulsing red triangle warning sign with vibrating exclamation mark alert',
+      easy: '빨간 경고 삼각형이 두근두근 커졌다 작아지며 느낌표가 떨리는 효과예요.' },
+    { n: 91, c: 3, name: '하트/별가루 파티클 폭발', use: '축하 · 혜택 제공 · 서프라이즈',
+      kw: 'Colorful confetti and gold particle fountain exploding outward from center',
+      easy: '색종이와 금색 가루가 가운데서 사방으로 터지는 축하 연출이에요.' },
+    { n: 92, c: 3, name: '형광 노란색 별 스티커 회전', use: '필수 팁 · 시크릿 노하우',
+      kw: 'Bright yellow starburst sticker spinning and expanding into screen corner',
+      easy: '노란 별 스티커가 회전하며 화면 모서리에 쾅 붙는 효과예요.' },
+    { n: 93, c: 3, name: '마우스 커서/손가락 콕 클릭', use: '버튼 누르기 유도 · 인터랙션',
+      kw: 'Smooth mouse cursor pointer arrow gliding in and pressing down with ripple',
+      easy: '마우스 화살표나 손가락이 화면에 들어와 버튼을 콕 누르고 물결이 퍼지는 연출이에요.' },
+    { n: 94, c: 3, name: '비밀 해제 황금 자물쇠 열림', use: '시크릿 자료 배포 · 해금',
+      kw: 'Heavy golden padlock snapping unlocked and swinging open with ray of light',
+      easy: '금색 자물쇠가 철컥 열리며 빛이 퍼지는 해금 연출이에요.' },
+    // 5. 브랜딩 & 인트로/엔딩 CTA
+    { n: 95, c: 4, name: '미니멀 로고 인트로 글리치', use: '영상 첫머리 브랜딩 각인',
+      kw: 'High-tech minimalist logo reveal with subtle electric glitch lines and bass drop',
+      easy: '영상 첫머리에 로고가 지지직하는 전기선과 함께 짧게 나타나는 브랜딩 인트로예요.' },
+    { n: 96, c: 4, name: '프로필 링크 클릭 유도 손가락', use: '상세페이지 유입 · 프로필 이동',
+      kw: 'Animated bouncing finger pointing toward bottom bio link with pulse waves',
+      easy: '아래쪽 프로필 링크를 향해 손가락이 콕콕 가리키는 유도 연출이에요.' },
+    { n: 97, c: 4, name: '저장 & 공유 부르는 북마크 펄스', use: '저장 수 늘리기 · 알고리즘 부스팅',
+      kw: 'Instagram bookmark ribbon icon enlarging and lighting up with a save-me tag',
+      easy: '북마크(저장) 아이콘이 커지며 밝아지는, 저장을 부르는 연출이에요.' },
+    { n: 98, c: 4, name: '마감 임박 모래시계 카운트다운', use: '얼리버드 마감 · 선착순 마감',
+      kw: 'Hourglass sands trickling down with tense ticking countdown clock timer overlay',
+      easy: '모래시계 모래가 떨어지고 숫자 타이머가 함께 줄어드는 마감 연출이에요.' },
+    { n: 99, c: 4, name: '다음 편 예고 시네마틱 커튼', use: '시리즈 릴스 유도 · 팔로우 요청',
+      kw: 'Dramatic horizontal split screen wipe opening like cinema curtains for Next Part',
+      easy: '영화관 커튼이 양옆으로 갈라지듯 화면이 열리며 다음 편을 예고하는 연출이에요.' },
+    { n: 100, c: 4, name: '공식 수료증 골드 왁스 스탬프', use: '성취감 · 인증 완료 · 최종 보상',
+      kw: 'Formal certificate sliding in with heavy red wax gold seal stamping down firmly',
+      easy: '수료증이 미끄러져 들어오고 빨간 왁스 도장이 쾅 찍히는 완료 연출이에요.' },
+  ];
+
+  // ===================== 쉬운 용어 사전 =====================
+  const DICT = [
+    { sec: '📐 구도 · 카메라', terms: [
+      ['구도', '화면 안에 무엇을 어디에 둘지 정하는 것이에요. 주인공을 가운데 둘지 옆에 둘지의 차이예요.'],
+      ['앵글', '카메라를 어느 높이에서 어느 방향으로 들이대는지예요. 아래에서 올려보면 웅장해지고, 위에서 내려보면 작아 보여요.'],
+      ['클로즈업', '얼굴·손 같은 한 부분을 화면 가득 크게 잡는 것이에요. 표정과 감정이 잘 보여요.'],
+      ['미디엄샷', '허리 위까지 잡는 기본 구도예요. 인물과 주변 배경이 함께 보여요.'],
+      ['와이드샷', '멀리서 넓게 잡는 구도예요. 공간 전체와 규모가 보여요.'],
+      ['로우앵글', '아래에서 위로 올려다보는 구도예요. 인물이나 건물이 웅장하고 힘 있어 보여요.'],
+      ['하이앵글', '위에서 아래로 내려다보는 구도예요. 인물이 작고 약해 보이거나 전체 배치가 보여요.'],
+      ['1인칭 POV', '주인공의 눈으로 직접 보는 화면이에요. 보는 사람이 장면 속에 들어온 느낌이 들어요.'],
+    ]},
+    { sec: '💡 빛 · 색', terms: [
+      ['색온도', '빛이 따뜻한지(주황) 차가운지(파랑)를 나타내는 정도예요.'],
+      ['웜톤', '노을·전구 같은 주황·노랑 계열이에요. 포근하고 따뜻한 기분을 줘요.'],
+      ['쿨톤', '파랑·청록 계열이에요. 차분하고 차갑고 긴장감 있는 기분을 줘요.'],
+      ['채도', '색의 선명함이에요. 높으면 쨍하고, 낮으면 흐리고 차분해요.'],
+      ['대비(콘트라스트)', '밝은 곳과 어두운 곳의 차이예요. 크면 강렬하고, 작으면 부드러워요.'],
+      ['로우키', '화면 대부분을 어둡게 두고 한 곳만 밝게 비추는 조명이에요. 영화 같은 분위기가 나요.'],
+      ['비네팅', '사진 모서리가 어둡게 죽는 것이에요. 오래된 사진첩 같은 느낌을 줘요.'],
+      ['키아로스쿠로', '밝음과 어둠을 강하게 갈라 그림자를 만드는 고전 영화식 조명이에요.'],
+      ['느와르', '흑백에 짙은 그림자를 깔아 탐정 영화 같은 분위기를 내는 스타일이에요.'],
+    ]},
+    { sec: '🖌️ 그림 · 질감', terms: [
+      ['임파스토', '물감을 두껍게 얹어 붓 자국이 살아 있는 입체 유화 느낌이에요.'],
+      ['수묵 담채', '붓에 먹을 묻혀 한 번에 긋고 색은 은은하게 한 겹만 올리는 동양화예요.'],
+      ['페이퍼컷', '색종이를 오려 여러 겹 쌓아 만든 입체 그림이에요. 겹친 그림자가 생겨요.'],
+      ['클레이메이션', '찰흙 인형을 조금씩 움직여 찍은 스톱모션 영상이에요.'],
+      ['스톱모션', '실제 물건을 조금씩 움직여 한 장씩 찍고 이어 붙여 움직이는 것처럼 만드는 기법이에요.'],
+      ['픽셀', '화면을 이루는 작은 네모 점이에요. 점이 굵을수록 옛날 게임처럼 보여요.'],
+      ['스캔라인', '옛 브라운관 TV처럼 가로줄이 보이는 효과예요.'],
+      ['로우폴리', '입체를 적은 수의 각진 면으로만 만든 그래픽이에요. 옛 3D 게임 느낌이 나요.'],
+      ['하프톤', '작은 점을 촘촘히 찍어 회색이나 색을 표현하는 인쇄 기법이에요. 만화·팝아트에 쓰여요.'],
+      ['스크린톤', '만화 원고에 붙이는 점무늬 필름이에요. 일본 만화의 회색 표현이에요.'],
+      ['셀 애니메이션', '색을 투명 셀에 칠해 찍는 옛 방식의 2D 애니메이션이에요.'],
+      ['우키요에', '일본 에도 시대 목판화예요. 굵은 테두리 안에 색을 평평하게 채워요.'],
+      ['아르데코', '1920년대의 금색 기하학 장식이에요. 검정 바탕에 좌우대칭이 특징이에요.'],
+      ['바우하우스', '원·네모·세모 기본 도형과 원색만 쓰는 1920년대 디자인 사조예요.'],
+      ['브루탈리즘', '꾸미지 않은 듯 투박하고 직설적인 디자인이에요.'],
+      ['옵아트', '보고 있으면 흔들리거나 움직이는 것처럼 보이는 착시 그림이에요.'],
+      ['시아노타입', '햇빛에 감광지를 말려 만든 19세기 청사진 인화예요. 파란 바탕에 흰 형체가 남아요.'],
+      ['인그레이빙(동판화)', '금속판에 가는 선을 새겨 찍은 옛 판화예요. 백과사전 삽화 느낌이 나요.'],
+      ['마블링', '물 위에 물감을 떨어뜨려 소용돌이무늬를 만드는 기법이에요.'],
+      ['리퀴드 크롬', '거울 같은 금속이 물처럼 녹아 흐르는 질감이에요.'],
+      ['아이소메트릭', '위에서 비스듬히 내려다본 듯한 입체 표현이에요. 작은 모형 같은 느낌이 나요.'],
+      ['스팀펑크', '증기기관 시대를 상상한 SF예요. 놋쇠 톱니바퀴와 태엽이 가득해요.'],
+      ['오리가미', '종이를 접어 만드는 입체 조형이에요. 각진 선과 날카로운 그림자가 특징이에요.'],
+      ['자수(스티치)', '바늘과 실로 수놓은 질감이에요. 실 올이 도드라져 보여요.'],
+      ['스테인드글라스', '색유리를 납선으로 이어 붙이고 뒤에서 빛을 비추는 교회 창문 기법이에요.'],
+      ['보태니컬', '식물 표본을 말려 종이에 붙인 듯한 그림이에요.'],
+      ['HUD', 'SF 영화 조종석에 뜨는 투명 계기판 화면이에요.'],
+      ['와이어프레임', '입체 물체를 겉면 없이 선(뼈대)만으로 그린 것이에요.'],
+      ['블루프린트', '파란 바탕에 흰 선으로 그린 건축 설계도예요.'],
+      ['홀로그램', '공중에 떠 있는 3D 빛 그림이에요.'],
+    ]},
+    { sec: '🎬 영상 · 모션', terms: [
+      ['키네틱 타이포', '글자가 음악·박자에 맞춰 팡팡 튀어 오르며 움직이는 자막 효과예요.'],
+      ['글리치', '화면이 고장 난 듯 색이 어긋나고 지지직거리는 효과예요.'],
+      ['컷', '장면을 바꾸는 것이에요. 한 화면에서 다음 화면으로 바로 넘어가요.'],
+      ['펀치 컷(줌)', '중요한 순간에 화면이 확 당겨지고 흔들리는 강조 연출이에요.'],
+      ['전환(트랜지션)', '한 장면에서 다음 장면으로 넘어가는 방식이에요.'],
+      ['와이프', '화면을 밀거나 쓸어내듯 다음 장면으로 바뀌는 전환이에요.'],
+      ['카운트업', '0부터 목표 숫자까지 올라가는 숫자 애니메이션이에요.'],
+      ['인포그래픽', '그래프·숫자·아이콘으로 정보를 한눈에 보여 주는 그림이에요.'],
+      ['목업', '스마트폰·노트북 화면 안에 앱을 넣어 보여 주는 가짜 기기 화면이에요.'],
+      ['CTA', '고객에게 지금 누르라고 행동을 부르는 버튼·문구예요.'],
+      ['후킹', '첫 1~3초에 손가락을 멈추게 만드는 장치예요.'],
+      ['파티클', '작은 점·가루·불티 같은 입자 효과예요.'],
+      ['펄스', '두근두근 커졌다 작아지며 깜빡이는 리듬 효과예요.'],
+      ['루프', '영상 끝과 시작이 이어져 계속 반복되는 것처럼 보이는 구성이에요.'],
+    ]},
+  ];
 
   // 타겟 영상 AI별 video_prompt 작성 지침
   const TARGET_GUIDE = {
@@ -475,6 +1033,7 @@
   const SYSTEM_PROMPT = [
     'You are a film director and prompt engineer for AI image and video generators.',
     'The user gives a one-line scene description in Korean plus chosen options (aspect ratio, camera angle, color/lighting, visual style, target video AI).',
+    'The user message may also carry an optional ART STYLE reference (from a 66-item art-style library) and an optional MOTION reference (from a 34-item Reels-motion library). Treat them as strong creative direction, not as text to copy.',
     'Return ONLY a JSON object with exactly these keys: image_prompt, video_prompt, korean_summary.',
     '',
     'image_prompt rules:',
@@ -482,15 +1041,20 @@
     '- Must explicitly include: the camera angle/composition, the frame orientation (vertical 9:16 / horizontal 16:9 / square 1:1), lighting and color palette, and visual style keywords.',
     '- Describe a single frozen moment. Concrete visual nouns and adjectives; comma-separated phrases are fine.',
     '- Never include text, letters, captions, watermarks or logos. Do not use quotation marks.',
+    '- If an ART STYLE reference is given, that art style dominates the rendering (medium, brush/print texture, palette, era look) and is blended with the scene; never name the style in the prompt, describe what it looks like.',
+    '- A MOTION reference is normally NOT part of the still frame. Only bake it in when it is a graphic overlay that a still frame can hold (chart, notification banner, sticker, typographic layout) and the scene supports it.',
     '',
     'video_prompt rules:',
     '- English prompt ready to paste into the target video AI, consistent with the same subject, setting, angle, lighting and style as image_prompt.',
     '- Must include camera movement, the passage of time within the shot, and lighting.',
     '- Follow the TARGET guidance given by the user message.',
+    '- If a MOTION reference is given, it is the primary on-screen graphic/typography motion: describe exactly how it enters, animates and settles across the clip, matched to the shot described above.',
     '',
     'korean_summary rules:',
-    '- Exactly 2 lines in natural, polite Korean (해요체), separated by a single \\n.',
-    '- Line 1: how the chosen angle/composition was reflected. Line 2: how the chosen color/lighting and style were reflected.',
+    '- 2 lines in natural, polite Korean (해요체), separated by a single \\n — or 3 lines when a MOTION reference is given.',
+    '- Line 1: how the chosen angle/composition was reflected.',
+    '- Line 2: how the chosen color/lighting, visual style and (when given) art style reference were reflected.',
+    '- Line 3: only when a MOTION reference is given, one line on how that motion plays out in the video. Omit line 3 entirely when there is no motion reference.',
     '',
     'General: if the scene names a real person, celebrity or brand, describe a generic look instead. Keep everything safe for work.',
   ].join('\n');
@@ -542,6 +1106,10 @@
     for (const g of GROUPS) {
       if (sel && g.options.some((o) => o.id === sel[g.key])) out[g.key] = sel[g.key];
     }
+    const art = libFind('A', sel && sel.styleArt);
+    const mot = libFind('B', sel && sel.motion);
+    out.styleArt = art ? art.n : null;
+    out.motion = mot ? mot.n : null;
     return out;
   }
 
@@ -571,7 +1139,7 @@
 
   // ===================== 칩 렌더링 =====================
   function renderChips() {
-    const wrap = $('#chipGroups');
+    const wrap = $('#chipBody');
     wrap.textContent = '';
     for (const g of GROUPS) {
       const chips = h('div', { class: 'chips', role: 'radiogroup', 'aria-label': g.title });
@@ -597,7 +1165,227 @@
       c.setAttribute('aria-checked', c === btn ? 'true' : 'false');
     });
     saveLastInputs();
+    const o = opt(g, btn.dataset.id);
+    const gTitle = (GROUPS.find((x) => x.key === g) || {}).title || '';
+    renderPeek({ tag: 'g:' + g, kind: '🎛️ 방금 고른 ' + gTitle.replace(/^\S+\s/, ''), title: o.label, easy: o.easy, use: o.use });
   });
+
+  // ===================== 방금 고른 스타일 쉽게 보기 =====================
+  let peekClosed = false;
+
+  function peekRow(kind, title, easy, use) {
+    return h('div', { class: 'peek-row' },
+      h('div', { class: 'k', text: kind }),
+      h('div', { class: 't', text: title }),
+      easy ? h('div', { class: 'e', text: easy }) : null,
+      use ? h('div', { class: 'u', text: '👍 ' + use }) : null,
+    );
+  }
+
+  function renderPeek(just) {
+    const card = $('#peekCard');
+    const body = $('#peekBody');
+    if (just) peekClosed = false;
+    if (peekClosed) { card.hidden = true; return; }
+    card.hidden = false;
+    body.textContent = '';
+    const seen = new Set();
+    let n = 0;
+    const add = (tag, kind, title, easy, use) => {
+      if (seen.has(tag)) return;
+      seen.add(tag);
+      body.append(peekRow(kind, title, easy, use));
+      n++;
+    };
+    if (just) add(just.tag, just.kind, just.title, just.easy, just.use);
+    const art = libFind('A', state.sel.styleArt);
+    if (art) add('A' + art.n, '🎨 고른 그림 분위기', `#${pad2(art.n)} ${art.name}`, art.easy, art.use);
+    const mot = libFind('B', state.sel.motion);
+    if (mot) add('B' + mot.n, '🎬 고른 움직임', `#${pad2(mot.n)} ${mot.name}`, mot.easy, mot.use);
+    if (!n) body.append(h('p', { class: 'empty', text: '위에서 칩을 누르거나, 아래 100종 도감에서 하나 골라 보세요.' }));
+    const base = h('div');
+    for (const [key, kind] of [['angle', '🎥 구도'], ['color', '💡 색감'], ['style', '🎨 스타일'], ['ratio', '📐 비율']]) {
+      if (just && just.tag === 'g:' + key) continue;
+      const o = opt(key, state.sel[key]);
+      base.append(peekRow(kind, o.label, o.easy, o.use));
+    }
+    body.append(h('details', null,
+      h('summary', { text: '📐 구도·색감·스타일 칩 설명도 보기' }),
+      base,
+    ));
+    body.append(h('button', {
+      class: 'btn ghost block', type: 'button', style: 'margin-top:12px',
+      text: '🎨 100종 스타일·모션 도감 열기',
+      onclick: () => {
+        const el = $('#libCard');
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      },
+    }));
+  }
+
+  $('#peekClose').addEventListener('click', () => {
+    peekClosed = true;
+    $('#peekCard').hidden = true;
+  });
+
+  // ===================== 100종 스타일·모션 도감 =====================
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const libView = { part: 'A', cat: -1, q: '' };
+  const normQ = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const libKey = (part) => (part === 'B' ? 'motion' : 'styleArt');
+  function libListOf(part) { return part === 'B' ? LIB_B : LIB_A; }
+  function libCatsOf(part) { return part === 'B' ? LIB_B_CATS : LIB_A_CATS; }
+  function libFind(part, n) {
+    if (!n) return null;
+    return libListOf(part).find((x) => x.n === Number(n)) || null;
+  }
+
+  function renderLib() {
+    const seg = $('#libSeg');
+    seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', b.dataset.part === libView.part ? 'true' : 'false'));
+
+    const picked = $('#libPicked');
+    picked.textContent = '';
+    for (const [part, lab] of [['A', 'Part A'], ['B', 'Part B']]) {
+      const it = libFind(part, state.sel[libKey(part)]);
+      if (it) {
+        picked.append(h('div', { class: 'pick' },
+          h('span', { class: 'lab', text: lab }),
+          h('span', { class: 'txt', text: `#${pad2(it.n)} ${it.name}` }),
+          h('button', { class: 'x', type: 'button', 'aria-label': lab + ' 선택 해제', text: '×', onclick: () => pickLib(part, it.n) }),
+        ));
+      } else {
+        picked.append(h('div', { class: 'pick empty' },
+          h('span', { class: 'lab', text: lab }),
+          h('span', { class: 'txt', text: part === 'A' ? '비움 · 그림 분위기를 골라 보세요' : '비움 · 움직임을 골라 보세요' }),
+        ));
+      }
+    }
+
+    const si = $('#libSearch');
+    if (si.value !== libView.q) si.value = libView.q;
+
+    const cats = $('#libCats');
+    cats.textContent = '';
+    const all = libListOf(libView.part);
+    const mkCat = (label, idx) => h('button', {
+      type: 'button', 'aria-pressed': libView.cat === idx ? 'true' : 'false', text: label,
+      onclick: () => { libView.cat = idx; renderLib(); },
+    });
+    cats.append(mkCat(`전체 ${all.length}`, -1));
+    libCatsOf(libView.part).forEach((nm, i) => {
+      cats.append(mkCat(`${nm} ${all.filter((x) => x.c === i).length}`, i));
+    });
+
+    renderLibList();
+    const cnt = [libFind('A', state.sel.styleArt), libFind('B', state.sel.motion)].filter(Boolean).length;
+    $('#libSumHint').textContent = cnt ? `${cnt}종 선택됨` : '선택 사항';
+  }
+
+  function renderLibList() {
+    const box = $('#libList');
+    const prevTop = box.scrollTop;
+    box.textContent = '';
+    const q = normQ(libView.q);
+    const all = libListOf(libView.part);
+    const items = all.filter((it) => (libView.cat < 0 || it.c === libView.cat) &&
+      (!q || normQ(`${it.n} ${it.name} ${it.kw} ${it.easy} ${it.use}`).includes(q)));
+    $('#libCount').textContent = `${all.length}종 중 ${items.length}개` +
+      (libView.cat >= 0 ? ` · ${libCatsOf(libView.part)[libView.cat]}` : '') +
+      (q ? ` · '${libView.q.trim()}' 검색` : '');
+    if (!items.length) {
+      box.append(h('div', { class: 'empty', text: '찾는 게 없어요. 다른 말로 검색해 보세요. (예: 물감, 네온, 글자)' }));
+      return;
+    }
+    const key = libKey(libView.part);
+    const pre = libView.part === 'A' ? 'Style: ' : 'Motion: ';
+    for (const it of items) {
+      const on = state.sel[key] === it.n;
+      box.append(h('button', {
+        class: 'lib-item', type: 'button', 'aria-pressed': on ? 'true' : 'false',
+        onclick: () => pickLib(libView.part, it.n),
+      },
+        h('span', { class: 'top' },
+          h('span', { class: 'no', text: '#' + pad2(it.n) }),
+          h('span', { class: 'nm', text: it.name }),
+          h('span', { class: 'chk', text: on ? '✓ 선택됨' : '+ 고르기' }),
+        ),
+        h('span', { class: 'easy', text: it.easy }),
+        h('span', { class: 'use', text: '👍 ' + it.use }),
+        h('span', { class: 'kw', text: pre + it.kw }),
+      ));
+    }
+    box.scrollTop = prevTop;
+  }
+
+  function pickLib(part, n) {
+    const key = libKey(part);
+    state.sel[key] = state.sel[key] === n ? null : n;
+    saveLastInputs();
+    const it = libFind(part, state.sel[key]);
+    renderPeek(it ? {
+      tag: part + it.n,
+      kind: part === 'A' ? '🎨 방금 고른 그림 분위기' : '🎬 방금 고른 움직임',
+      title: `#${pad2(it.n)} ${it.name}`, easy: it.easy, use: it.use,
+    } : null);
+    renderLib();
+    toast(it ? '프롬프트에 함께 반영할게요' : '선택을 해제했어요');
+  }
+
+  $('#libSeg').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-part]');
+    if (!b) return;
+    libView.part = b.dataset.part;
+    libView.cat = -1;
+    renderLib();
+  });
+  $('#libSearch').addEventListener('input', (e) => {
+    libView.q = e.target.value;
+    renderLibList();
+  });
+  $('#libClear').addEventListener('click', () => {
+    state.sel.styleArt = null;
+    state.sel.motion = null;
+    saveLastInputs();
+    renderLib();
+    renderPeek(null);
+    toast('선택을 모두 지웠어요');
+  });
+
+  // ===================== 쉬운 용어 사전 =====================
+  const dictModal = $('#dict');
+
+  function renderDict() {
+    const box = $('#dictBody');
+    box.textContent = '';
+    const q = normQ($('#dictSearch').value);
+    let shown = 0;
+    for (const sec of DICT) {
+      const terms = sec.terms.filter(([t, d]) => !q || normQ(`${t} ${d} ${sec.sec}`).includes(q));
+      if (!terms.length) continue;
+      shown += terms.length;
+      box.append(h('div', { class: 'dict-sec' },
+        h('h4', { text: sec.sec }),
+        terms.map(([t, d]) => h('div', { class: 'term' }, h('b', { text: t }), h('span', { text: d }))),
+      ));
+    }
+    if (!shown) box.append(h('div', { class: 'empty', text: '찾는 용어가 없어요. 다른 말로 검색해 보세요.' }));
+  }
+
+  function openDict() {
+    $('#dictSearch').value = '';
+    renderDict();
+    dictModal.classList.add('open');
+  }
+  function closeDict() { dictModal.classList.remove('open'); }
+
+  $('#dictBtn').addEventListener('click', openDict);
+  $('#libDictBtn').addEventListener('click', openDict);
+  $('#dictClose').addEventListener('click', closeDict);
+  $('#dictSearch').addEventListener('input', renderDict);
+  dictModal.addEventListener('click', (e) => { if (e.target === dictModal) closeDict(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dictModal.classList.contains('open')) closeDict(); });
 
   function saveLastInputs() {
     store.setJSON(LS.last, { scene: $('#scene').value, sel: state.sel });
@@ -712,6 +1500,7 @@
 
   function buildUserMessage(scene, sel) {
     const r = opt('ratio', sel.ratio), a = opt('angle', sel.angle), c = opt('color', sel.color), s = opt('style', sel.style);
+    const art = libFind('A', sel.styleArt), mot = libFind('B', sel.motion);
     return [
       `Scene (Korean): ${scene}`,
       '',
@@ -719,6 +1508,8 @@
       `Camera angle / composition: ${a.label} — ${a.en}`,
       `Color / lighting: ${c.label} — ${c.en}`,
       `Visual style: ${s.label} — ${s.en}`,
+      art ? `ART STYLE reference (library #${pad2(art.n)} ${art.name}, recommended for: ${art.use}): Style: ${art.kw}` : 'ART STYLE reference: none',
+      mot ? `MOTION reference (library #${pad2(mot.n)} ${mot.name}, recommended for: ${mot.use}): Motion: ${mot.kw}` : 'MOTION reference: none',
       '',
       TARGET_GUIDE[sel.target] || TARGET_GUIDE.generic,
     ].join('\n');
@@ -861,6 +1652,10 @@
       h('span', { class: 'tag', text: opt('ratio', sel.ratio).id }),
       h('span', { class: 'tag', text: opt('target', sel.target).label }),
     );
+    const art = libFind('A', sel.styleArt);
+    if (art) tags.append(h('span', { class: 'tag', text: `#${pad2(art.n)} ${art.name}` }));
+    const mot = libFind('B', sel.motion);
+    if (mot) tags.append(h('span', { class: 'tag', text: `#${pad2(mot.n)} ${mot.name}` }));
   }
 
   function renderLoading(sel) {
@@ -899,10 +1694,11 @@
     body.textContent = '';
 
     // 1) 한국어 요약
-    const lines = result.korean_summary.split(/\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 2);
+    const lines = result.korean_summary.split(/\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 3);
     if (lines.length) {
+      const icons = ['🎥', '🎨', '✨'];
       body.append(h('div', { class: 'card summary' },
-        lines.map((l, i) => h('p', null, h('span', { class: 'ico', text: i === 0 ? '🎥' : '🎨' }), h('span', { text: l }))),
+        lines.map((l, i) => h('p', null, h('span', { class: 'ico', text: icons[i] || '✨' }), h('span', { text: l }))),
       ));
     }
 
@@ -1180,8 +1976,10 @@
     }
     for (const item of list) {
       const sel = normalizeSel(item.sel);
+      const art = libFind('A', sel.styleArt), mot = libFind('B', sel.motion);
       const meta = [fmtTime(item.ts), opt('ratio', sel.ratio).id, opt('angle', sel.angle).label,
-        opt('color', sel.color).label, opt('style', sel.style).label, opt('target', sel.target).label].join(' · ');
+        opt('color', sel.color).label, opt('style', sel.style).label, opt('target', sel.target).label,
+        art ? art.name : '', mot ? mot.name : ''].filter(Boolean).join(' · ');
       const row = h('div', {
         class: 'hist', role: 'button', tabindex: '0', 'aria-label': '기록 불러오기: ' + item.scene,
         onclick: () => restore(item.id),
@@ -1207,6 +2005,8 @@
     sceneEl.value = item.scene;
     autoGrow();
     renderChips();
+    renderLib();
+    renderPeek(null);
     saveLastInputs();
     state.runId++;
     abortSlots();
@@ -1232,6 +2032,8 @@
   if (last && typeof last.scene === 'string') sceneEl.value = last.scene.slice(0, 200);
   autoGrow();
   renderChips();
+  renderLib();
+  renderPeek(null);
   renderHistory();
   refreshKeyBadge();
 })();
