@@ -2,7 +2,7 @@
 
 AI 영상 생성 전에 **미리보기 스틸컷**과 **바로 붙여넣는 영어 영상 프롬프트**를 만들어 주는 싱글 파일 모바일 웹앱입니다.
 
-- 라이브: https://royfafa.github.io/precut/
+- 라이브: https://royfafa.github.io/royfafa-precut/
 - 구성: `index.html` 한 파일 (외부 빌드·서버 없음, GitHub Pages로 바로 배포)
 
 ## 사용 방법
