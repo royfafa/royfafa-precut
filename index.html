@@ -163,8 +163,8 @@
   @keyframes spin { to { transform: rotate(360deg); } }
 
   /* ===== 결과 영역 ===== */
-  .sec-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 26px 2px 0; }
-  .sec-title h2 { margin: 0; font-size: 17px; font-weight: 800; }
+  .sec-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 26px 2px 0; }
+  .sec-title h2 { margin: 0; font-size: 17px; font-weight: 800; white-space: nowrap; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag { font-size: 11.5px; font-weight: 600; color: var(--muted); background: var(--bg2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
 
@@ -452,6 +452,7 @@
   .safe-guide .sg-right i:nth-child(3) { top: 56%; }
   .safe-guide .sg-right i:nth-child(4) { top: 79%; }
   .frame .no.badge { padding: 3px 8px; font-size: 10px; letter-spacing: -.2px; }
+  .frame.safe-on .no { background: rgba(0,0,0,.82); }
   .safe-hint { margin: -2px 0 10px; font-size: 11.5px; line-height: 1.5; color: var(--accent2); }
 
   @media (prefers-reduced-motion: reduce) {
