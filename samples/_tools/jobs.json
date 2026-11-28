@@ -1,0 +1,17 @@
+[
+  {
+    "file": "07-product-perfume.jpg",
+    "w": 1024, "h": 1024, "seed": 71,
+    "prompt": "cinematic product photography, square 1:1 frame (social feed), close-up, a matte amber glass perfume bottle standing on a travertine stone pedestal, soft directional window light casting one long clean shadow, warm beige seamless backdrop, minimal luxury cosmetics still life, ultra sharp label, shallow depth of field"
+  },
+  {
+    "file": "08-winter-cat-window.jpg",
+    "w": 720, "h": 1280, "seed": 81,
+    "prompt": "cinematic film still, vertical 9:16 portrait frame (Reels/Shorts), close-up shot, a sleeping tabby cat curled into a fluffy blanket on a window seat, warm fairy lights bokeh in the background, frost on the window glass, cozy winter evening, warm tungsten light, 35mm film grain, shallow depth of field"
+  },
+  {
+    "file": "09-umbrella-alley.jpg",
+    "w": 720, "h": 1280, "seed": 91,
+    "prompt": "cinematic film still, vertical 9:16 portrait frame (Reels/Shorts), wide establishing shot, an empty narrow alley in the rain at night with no people, a yellow umbrella left open on the wet ground, glowing shop lanterns, neon reflections on wet asphalt, mist in the air, teal and amber color grade, 35mm film grain"
+  }
+]
