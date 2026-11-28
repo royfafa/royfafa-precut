@@ -2267,11 +2267,11 @@
     // 샘플(키 없이 보는 화면) 안내
     if (entry.demo) {
       body.append(h('div', { class: 'demo-note' },
-      h('span', { text: '🧪 이 화면은 이 앱으로 만든 실제 AI 결과 샘플이에요. 프롬프트·가림선 버튼을 그대로 눌러 보세요.' }),
-      h('button', {
-        class: 'mini-btn', type: 'button', text: '🔑 이 장면 그대로 만들기',
-        onclick: () => startFromSample(entry),
-      })));
+        h('span', { text: '🧪 이 화면은 이 앱으로 만든 실제 AI 결과 샘플이에요. 프롬프트·가림선 버튼을 그대로 눌러 보세요.' }),
+        h('button', {
+          class: 'mini-btn', type: 'button', text: '🔑 이 장면 그대로 만들기',
+          onclick: () => startFromSample(entry),
+        })));
     }
 
     // 1) 한국어 요약
@@ -2754,6 +2754,10 @@
       },
     },
   ];
+
+  // 진열 순서: 가장 눈에 띄는 컷부터 (라떼 → 2컷 → 네온 → 드론 → 제품 → 밤 골목)
+  const SAMPLE_ORDER = ['latte-art', 'morning-coffee', 'neon-city', 'ocean-drone', 'perfume', 'rainy-alley'];
+  SAMPLES.sort((a, b) => SAMPLE_ORDER.indexOf(a.id) - SAMPLE_ORDER.indexOf(b.id));
 
   function renderSamples() {
     const row = $('#sampleRow');
