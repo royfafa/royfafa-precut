@@ -601,7 +601,7 @@
       <span style="font-size:11.5px;color:var(--muted)">API 키 없이 바로 보기</span>
     </div>
     <p class="lib-desc" style="margin:0 0 10px">이 앱의 이미지 생성(Pollinations)으로 <b>실제로 뽑은 결과</b>예요. 카드를 누르면 키 없이도 결과 화면 전체 — 영어 프롬프트 · 카메라 무빙 · 릴스 가림선 · 시작→끝 2컷 연결 — 를 그대로 볼 수 있어요.</p>
-    <div class="sample-scroller" id="sampleRow" aria-label="실제 AI 결과 샘플"></div>
+    <div class="sample-scroller" id="sampleRow" role="group" aria-label="실제 AI 결과 샘플"></div>
     <p class="sample-note">📷 모두 무료 이미지 생성(Pollinations) 결과물이고, 프롬프트는 결과 화면에서 그대로 복사할 수 있어요.</p>
   </section>
 
@@ -611,7 +611,7 @@
       <h2>⚡ 원클릭 프리셋</h2>
       <span style="font-size:11.5px;color:var(--muted)">눌러서 한 번에 세팅</span>
     </div>
-    <div class="preset-scroller" id="presetRow" aria-label="인기 프리셋"></div>
+    <div class="preset-scroller" id="presetRow" role="group" aria-label="인기 프리셋"></div>
     <div class="fav-head">
       <span class="t">⭐ 나만의 조합</span>
       <button class="mini-btn" id="favSaveBtn" type="button">⭐ 현재 조합 저장</button>
@@ -658,7 +658,7 @@
       <span class="ico" aria-hidden="true">🔍</span>
       <input type="search" id="libSearch" aria-label="100종 도감 검색" placeholder="검색: 수채화, 네온, 글자 튀는…" autocomplete="off" />
     </div>
-    <div class="subcats" id="libCats" aria-label="소분류"></div>
+    <div class="subcats" id="libCats" role="group" aria-label="소분류"></div>
     <div class="lib-count" id="libCount"></div>
     <div class="lib-list" id="libList"></div>
     <div class="row" style="margin-top:12px">
@@ -2329,7 +2329,7 @@
     const twoUp = duo || (vertical && frames.length > 1);
     const grid = h('div', { class: 'grid' + (twoUp ? ' cols-2' : '') });
     state.slots = frames.map((f, i) => {
-      const img = h('img', { alt: entry.demo ? ((entry.title || '실제 AI 생성 결과') + ' 이미지') : (duo ? f.badge : `미리보기 이미지 ${i + 1}`), decoding: 'async' });
+      const img = h('img', { alt: entry.demo ? ((duo ? f.badge + ' · ' : '') + (entry.title || '실제 AI 생성 결과') + ' 이미지') : (duo ? f.badge : `미리보기 이미지 ${i + 1}`), decoding: 'async' });
       const overlay = h('div', { class: 'overlay' });
       const frame = h('div', { class: 'frame' + (state.safeGuide ? ' safe-on' : ''), style: `aspect-ratio:${ratio.w}/${ratio.h}` },
         h('span', { class: 'no' + (duo ? ' badge' : ''), text: f.badge }),
